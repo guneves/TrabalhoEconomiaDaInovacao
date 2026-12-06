@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disciplina Aberta — protótipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calmo e útil, como um catálogo de biblioteca bem cuidado; protótipo honesto sobre o que é exemplo.
+   IDEA: a ficha catalográfica de biblioteca — cada disciplina é uma ficha pautada, com carimbos de status.
+   PICTURE: uma ficha da ADME99 no topo, com o carimbo "programa ausente no SIGAA" e o furo da gaveta.
+   COLOUR and TYPE: papel frio, tinta azul de carimbo, linha vermelha da ficha; Archivo + Courier Prime nos dados datilografados.
+   LAYOUT: cabeçalho com navegação, telas por hash, fichas em grade que viram coluna abaixo de 600px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eceef4,#0f1119);--card:light-dark(#ffffff,#191c28);--ink:light-dark(#151a2e,#e7e9f3);
+--mute:light-dark(#596078,#9aa0b8);--line:light-dark(#dfe3f0,#2a2f44);--blue:light-dark(#2f3bb0,#9aa3ff);
+--blue-bg:light-dark(#e9ebfb,#232850);--red:light-dark(#c3302a,#ff8d84);--red-bg:light-dark(#fbeaea,#3a1f22);
+--gray-bg:light-dark(#eef0f4,#24283a);--band:light-dark(#1b2463,#141a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:44px}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+header{background:var(--band);color:#fff;position:sticky;top:0;z-index:5}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:10px}
+.logo{font-weight:800;font-size:20px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:28px;background:#fff;border-radius:2px;position:relative;display:inline-block;box-shadow:3px 3px 0 #e0574f}
+.logo i::after{content:"";position:absolute;left:4px;right:4px;top:8px;height:2px;background:#e0574f}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+nav a{color:#dfe3ff;text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px}
+nav a.on,nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.strip{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:8px 16px;text-align:center}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+h2{font-size:26px;font-weight:800}
+h3{font-size:18px;font-weight:600}
+.band{padding:clamp(28px,4vw,56px) 0}
+.lead{font-size:17px;color:var(--mute);max-width:62ch}
+.tw{font-family:"Courier Prime",ui-monospace,monospace}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.fc{background:var(--card);border-radius:6px;box-shadow:0 1px 0 var(--line),0 12px 30px rgba(20,26,60,.14);position:relative;
+background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--line) 27px 28px);background-position:0 62px;padding:18px 22px 40px}
+.fc::before{content:"";position:absolute;left:0;right:0;top:56px;height:2px;background:var(--red);opacity:.75}
+.fc .hole{position:absolute;bottom:12px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.fc .top{display:flex;justify-content:space-between;gap:12px;height:40px;align-items:center}
+.fc p{margin:0;line-height:28px}
+.hero .fc{transform:rotate(1.2deg)}
+.hero .fc.back{position:absolute;inset:0;transform:rotate(-3deg) translate(-14px,10px);opacity:.6}
+.pile{position:relative}
+.stamp{display:inline-block;border:2px solid currentColor;border-radius:4px;padding:2px 8px;font-weight:800;font-size:13px;transform:rotate(-2deg);white-space:nowrap}
+.stamp.red{color:var(--red)}.stamp.blue{color:var(--blue)}
+.big-stamp{position:absolute;right:18px;bottom:52px;font-size:16px;transform:rotate(-8deg);background:var(--card)}
+.search{display:flex;gap:8px;margin-top:20px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button,.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:10px 16px;border-radius:8px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.ghost,.btn.ghost{background:transparent;color:var(--blue)}
+button.danger{border-color:var(--red);background:transparent;color:var(--red)}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.dc{display:block;text-decoration:none;color:inherit}
+.dc .fc{padding-bottom:22px;transition:transform .15s}
+.dc:hover .fc{transform:translateY(-3px)}
+.dc h3{margin:6px 0 4px;line-height:28px}
+.meta{color:var(--mute);font-size:14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pill{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--gray-bg);color:var(--mute);white-space:nowrap}
+.pill.blue{background:var(--blue-bg);color:var(--blue)}.pill.red{background:var(--red-bg);color:var(--red)}
+.ex{font-size:12px;color:var(--mute);border:1px dashed var(--mute);border-radius:4px;padding:0 6px;white-space:nowrap}
+.empty{padding:28px;text-align:center;color:var(--mute);background:var(--card);border-radius:8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--line);margin:24px 0 20px}
+.tabs button{background:transparent;color:var(--mute);border:0;border-bottom:3px solid transparent;border-radius:0;flex:none}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.panel{background:var(--card);border-radius:10px;padding:clamp(16px,3vw,28px)}
+.alert{border-left:4px solid var(--red);background:var(--red-bg);padding:12px 16px;border-radius:6px;margin-bottom:18px}
+.note{border-left:4px solid var(--blue);background:var(--blue-bg);padding:12px 16px;border-radius:6px;margin:12px 0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.msg{font-size:14px;color:var(--blue);margin-top:6px;width:100%}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}
+.kpi{background:var(--card);border-radius:10px;padding:16px}
+.kpi b{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:8px 0}
+.bar span.b{height:18px;background:var(--blue);border-radius:3px}
+.bar span.n{text-align:right;font-variant-numeric:tabular-nums}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.flow .fc{padding-bottom:22px}
+.flow .fc .top b{font-size:28px;color:var(--red)}
+.ok{color:var(--blue);font-weight:600}
+.crumb{display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.flow{grid-template-columns:minmax(0,1fr)}nav{margin-left:0}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
+.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+  <a class="logo" href="#inicio"><i></i>Disciplina Aberta</a>
+  <nav id="nav">
+    <a href="#inicio" data-r="inicio">Disciplinas</a>
+    <a href="#contribuir" data-r="contribuir">Contribuir</a>
+    <a href="#coordenacao" data-r="coordenacao">Painel da coordenação</a>
+    <a href="#sobre" data-r="sobre">Sobre</a>
+  </nav>
+</div></header>
+<main id="app" class="wrap"><p class="band">Carregando o protótipo…</p></main>
+<div class="strip">Protótipo acadêmico — proposta de estudantes, não é um sistema oficial. Dados marcados como <span class="ex">exemplo</span> são ilustrativos.</div>
+<script>
+{
+const EX = '<span class="ex">exemplo</span>';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const DISC = [
+  {id:'adme99', code:'ADME99', name:'Economia da Inovação', unit:'Escola de Administração', unitFull:'Coordenação Acadêmica da Escola de Administração', ch:60, prog:'ausente', sample:false,
+   ementa:'Teorias Econômicas da Tecnologia, as relações entre inovação e competitividade, Gestão da Inovação.',
+   cursos:[['Sistemas de Informação','obrigatória'],['Ciência da Computação','optativa'],['Ciência e Tecnologia','optativa']],
+   basic:[], comp:[
+     {t:'Economia da Inovação Tecnológica', tipo:'Artigo', st:'semvinc'},
+     {t:'Economia da Inovação Tecnológica', tipo:'Artigo', st:'semvinc'},
+     {t:'Fundamentos de Economia e Gestão da Inovação', tipo:'Artigo', st:'semvinc'}],
+   bibNote:'Dados reais da turma 2026.2 no SIGAA: Referências Básicas vazias; 3 artigos complementares, nenhum marcado como existente na biblioteca.',
+   doc:[['2026.2','Docente A'],['2026.1','Docente B'],['2025.2','Docente A']],
+   provas:[{f:'Prova — 2025.2', sem:'2025.2', aut:'Docente A'},{f:'Roteiro do trabalho em grupo — 2025.2', sem:'2025.2', aut:'Docente A'}],
+   mats:[{id:'m1', t:'Resumo: sistemas nacionais de inovação', a:'Estudante 1', sem:'2026.2', l:14},{id:'m2', t:'Mapa mental: inovação aberta', a:'Estudante 2', sem:'2026.2', l:9},{id:'m3', t:'Glossário de economia da inovação', a:'Estudante 3', sem:'2025.2', l:21}],
+   dicas:['Faça a leitura prévia indicada: as aulas são em formato de debate.','Anote os contatos dos encontros com o ecossistema de inovação; eles ajudam no trabalho final.','Revise história da CTI e inovação aberta antes da prova.']},
+  {id:'mata02', code:'MATA02', name:'Cálculo A', unit:'Instituto de Matemática e Estatística', unitFull:'Departamento de Matemática (IME)', ch:90, prog:'completo', sample:false,
+   ementa:'Funções polinomiais e racionais; interpolação; limite e continuidade; derivada e suas propriedades; extremos e polinômio de Taylor; gráficos; integral definida e cálculo de primitivas.',
+   cursos:[['Ciência da Computação','obrigatória'],['Sistemas de Informação','obrigatória'],['Ciência e Tecnologia','obrigatória']], cursosSample:true,
+   basic:[
+     {t:'STEWART, J. Cálculo, vol. 1', tipo:'Livro', st:'disp', n:12, s:true},
+     {t:'GUIDORIZZI, H. Um Curso de Cálculo', tipo:'Livro', st:'disp', n:8, s:true},
+     {t:'LEITHOLD, L. O Cálculo com Geometria Analítica, vol. 1', tipo:'Livro', st:'disp', n:3, s:true},
+     {t:'FLEMMING, D. Cálculo A', tipo:'Livro', st:'nao', s:true}],
+   comp:[
+     {t:'APOSTOL, T. M. Cálculo, vol. 1', tipo:'Livro', st:'disp', n:2, s:true},
+     {t:'LANG, S. Cálculo, vol. 1', tipo:'Livro', st:'nao', s:true},
+     {t:'SIMMONS, G. Cálculo com Geometria Analítica, vol. 1', tipo:'Livro', st:'disp', n:4, s:true}],
+   bibNote:'O programa 2025.2 no SIGAA lista 16 referências, todas cadastradas como "Outros". Aqui aparecem 7; a divisão básica/complementar e a situação no acervo são exemplo.',
+   doc:[['2026.2','Docente C'],['2026.1','Docente D'],['2025.2','Docente C']],
+   provas:[{f:'Prova 1 — 2025.2', sem:'2025.2', aut:'Departamento'},{f:'Lista 3: derivadas — 2025.2', sem:'2025.2', aut:'Docente C'},{f:'Prova final — 2025.1', sem:'2025.1', aut:'Departamento'}],
+   mats:[{id:'m4', t:'Resumo: regras de derivação', a:'Estudante 4', sem:'2026.1', l:33},{id:'m5', t:'Lista resolvida: limites', a:'Estudante 5', sem:'2025.2', l:27}],
+   dicas:['Revise funções e trigonometria do ensino médio antes de começar.','Faça listas toda semana: o conteúdo é cumulativo.']},
+  {id:'mata80', code:'MATA80', name:'Laboratório de Programação II', unit:'Instituto de Computação', unitFull:'Instituto de Computação', ch:45, prog:'ausente', sample:false,
+   ementa:'', cursos:[['Ciência da Computação','obrigatória'],['Sistemas de Informação','obrigatória']], cursosSample:true,
+   basic:[], comp:[], bibNote:'Sem programa no SIGAA, não há bibliografia oficial publicada.',
+   doc:[['2026.2','Docente E'],['2026.1','Docente E']],
+   provas:[{f:'Enunciado do projeto — 2026.1', sem:'2026.1', aut:'Docente E'}],
+   mats:[{id:'m6', t:'Guia de configuração do ambiente', a:'Estudante 6', sem:'2026.2', l:18}],
+   dicas:['Comece o projeto cedo e use controle de versão desde a primeira semana.']},
+  {id:'exm110', code:'EXM110', name:'Introdução à Lógica de Programação', unit:'Instituto de Computação', unitFull:'Instituto de Computação', ch:60, prog:'completo', sample:true,
+   ementa:'Algoritmos, variáveis, estruturas de controle, funções e vetores.', cursos:[['Ciência e Tecnologia','obrigatória']],
+   basic:[{t:'Livro-texto de algoritmos', tipo:'Livro', st:'disp', n:6, s:true}], comp:[], bibNote:'Disciplina fictícia.',
+   doc:[['2026.2','Docente F']], provas:[], mats:[{id:'m7', t:'Resumo: laços de repetição', a:'Estudante 7', sem:'2026.2', l:5}], dicas:['Pratique em papel antes de programar.']},
+  {id:'exm220', code:'EXM220', name:'Probabilidade e Estatística', unit:'Instituto de Matemática e Estatística', unitFull:'Departamento de Estatística (IME)', ch:68, prog:'completo', sample:true,
+   ementa:'Estatística descritiva, probabilidade, variáveis aleatórias e inferência.', cursos:[['Sistemas de Informação','obrigatória'],['Ciência da Computação','obrigatória']],
+   basic:[{t:'Manual de probabilidade', tipo:'Livro', st:'nao', s:true},{t:'Estatística básica', tipo:'Livro', st:'disp', n:5, s:true}], comp:[], bibNote:'Disciplina fictícia.',
+   doc:[['2026.2','Docente G']], provas:[{f:'Prova 1 — 2026.1', sem:'2026.1', aut:'Docente G'}], mats:[], dicas:[]},
+  {id:'exm330', code:'EXM330', name:'Gestão de Projetos', unit:'Escola de Administração', unitFull:'Escola de Administração', ch:60, prog:'ausente', sample:true,
+   ementa:'Ciclo de vida de projetos, escopo, cronograma, custos e riscos.', cursos:[['Sistemas de Informação','optativa']],
+   basic:[{t:'Guia de gerenciamento de projetos', tipo:'Livro', st:'nao', s:true}], comp:[], bibNote:'Disciplina fictícia.',
+   doc:[['2026.2','Docente H']], provas:[], mats:[], dicas:[]}
+];
+const byId = id => DISC.find(d => d.id === id);
+const units = [...new Set(DISC.map(d => d.unit))].sort();
+const courses = [...new Set(DISC.flatMap(d => d.cursos.map(c => c[0])))].sort();
+
+const state = {q:'', unit:'', course:'', tab:'geral', liked:{}, msg:{}, sent:null, err:'', pre:'', purchase:false, copied:'',
+  queue:[
+    {id:'q1', d:'ADME99', tipo:'Resumo', a:'Estudante 8', st:'pendente'},
+    {id:'q2', d:'MATA02', tipo:'Prova antiga', a:'Estudante 9', st:'pendente'},
+    {id:'q3', d:'MATA80', tipo:'Dica', a:'Estudante 10', st:'pendente'},
+    {id:'q4', d:'ADME99', tipo:'Mapa mental', a:'Estudante 11', st:'pendente'}]};
+
+const progStamp = d => d.prog === 'ausente'
+  ? '<span class="stamp red">Programa ausente no SIGAA</span>'
+  : '<span class="stamp blue">Programa completo no SIGAA</span>';
+const stPill = b => b.st === 'disp' ? `<span class="pill blue">Consta no acervo · ${b.n} exemplares</span>`
+  : b.st === 'nao' ? '<span class="pill red">Não consta no acervo</span>'
+  : '<span class="pill">Sem vínculo com o acervo no SIGAA</span>';
+const msgHtml = k => state.msg[k] ? `<div class="msg" role="status">${esc(state.msg[k])}</div>` : '';
+
+function card(d){
+  return `<a class="dc" href="#disciplina-${d.id}"><div class="fc">
+    <div class="top"><span class="tw"><b>${d.code}</b> · ${d.ch}h</span>${d.sample ? EX : ''}</div>
+    <h3>${esc(d.name)}</h3>
+    <p class="meta">${esc(d.unitFull)}</p>
+    <div class="badges">${d.prog === 'ausente' ? '<span class="pill red">Programa no SIGAA: ausente</span>' : '<span class="pill blue">Programa no SIGAA: completo</span>'}
+      <span class="pill">${d.mats.length} materiais</span><span class="pill">${d.provas.length} provas e listas</span></div>
+  </div></a>`;
+}
+
+function viewHome(){
+  const a = byId('adme99');
+  return `<section class="band hero">
+    <div>
+      <h1>Tudo sobre cada disciplina, numa ficha só</h1>
+      <p class="lead">Programa, bibliografia com a situação no acervo, quem já lecionou, provas antigas autorizadas e materiais de estudantes, reunidos e moderados por disciplina.</p>
+      <div class="search"><input id="q" type="search" placeholder="Buscar por nome ou código, ex.: ADME99" value="${esc(state.q)}" aria-label="Buscar disciplina"></div>
+    </div>
+    <div class="pile" aria-hidden="true">
+      <div class="fc back"></div>
+      <div class="fc">
+        <div class="top"><span class="tw"><b>${a.code}</b></span><span class="tw">${a.ch}h</span></div>
+        <p class="tw"><b>${a.name}</b></p>
+        <p class="tw">${a.unitFull}</p>
+        <p class="tw">${a.ementa}</p>
+        <p class="tw">Cursos: SI, CC, C&amp;T</p>
+        <span class="stamp red big-stamp">Programa ausente no SIGAA</span>
+        <span class="hole"></span>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="filters">
+      <div><label for="fu">Unidade</label><select id="fu"><option value="">Todas as unidades</option>${units.map(u => `<option ${u === state.unit ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></div>
+      <div><label for="fcu">Curso atendido</label><select id="fcu"><option value="">Todos os cursos</option>${courses.map(c => `<option ${c === state.course ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+      <div><label>&nbsp;</label><button class="ghost" data-act="clear" type="button">Limpar filtros</button></div>
+    </div>
+    <p class="meta" id="count"></p>
+    <div class="grid" id="results"></div>
+  </section>`;
+}
+function renderResults(){
+  const q = state.q.trim().toLowerCase();
+  const list = DISC.filter(d => (!q || (d.name + ' ' + d.code).toLowerCase().includes(q))
+    && (!state.unit || d.unit === state.unit) && (!state.course || d.cursos.some(c => c[0] === state.course)));
+  const r = document.getElementById('results'), c = document.getElementById('count');
+  if (!r) return;
+  c.textContent = `${list.length} de ${DISC.length} disciplinas`;
+  r.innerHTML = list.length ? list.map(card).join('') : '<div class="empty">Nenhuma disciplina encontrada. Tente outro termo ou limpe os filtros.</div>';
+}
+
+const TABS = [['geral','Visão geral'],['bib','Bibliografia'],['doc','Docentes por semestre'],['provas','Provas e listas'],['mats','Materiais de alunos'],['dicas','Dicas']];
+function bibRows(list, d){
+  if (!list.length) return '<div class="empty">Nenhuma referência cadastrada no SIGAA. <button class="ghost" type="button" data-act="suggest-ref" data-k="ref-' + d.id + '">Sugerir referência</button>' + msgHtml('ref-' + d.id) + '</div>';
+  return list.map((b, i) => { const k = `buy-${d.id}-${i}-${b.t}`;
+    return `<div class="row"><div><b>${esc(b.t)}</b> <span class="meta">· ${b.tipo}</span> ${b.s ? EX : ''}</div><div>${stPill(b)}
+    ${b.st === 'nao' ? ` <button class="ghost" type="button" data-act="buy" data-k="${esc(k)}">Sugerir compra à biblioteca</button>` : ''}</div>${msgHtml(k)}</div>`; }).join('');
+}
+function tabBody(d){
+  switch (state.tab){
+    case 'geral': return `${d.prog === 'ausente' ? '<div class="alert"><b>O SIGAA informa que este componente não possui um programa cadastrado</b> (consulta em 06/12/2026). Esta página reúne o que existe em outras fontes.</div>' : ''}
+      <table><tbody>
+        <tr><th>Código</th><td class="tw">${d.code}</td></tr>
+        <tr><th>Unidade que oferece</th><td>${esc(d.unitFull)}</td></tr>
+        <tr><th>Carga horária</th><td>${d.ch} h</td></tr>
+        <tr><th>Programa no SIGAA</th><td>${d.prog === 'ausente' ? '<span class="pill red">Ausente</span>' : '<span class="pill blue">Completo</span>'}</td></tr>
+        <tr><th>Ementa</th><td>${d.ementa ? esc(d.ementa) : '<span class="meta">Não registrada neste protótipo; consulte o SIGAA.</span>'}</td></tr>
+      </tbody></table>
+      <h3 style="margin-top:22px">Cursos atendidos ${d.cursosSample ? EX : ''}</h3>
+      <div class="badges">${d.cursos.map(c => `<span class="pill">${esc(c[0])} · ${c[1]}</span>`).join('')}</div>
+      ${d.cursos.length > 1 ? '<div class="note">Disciplina compartilhada entre cursos: o que uma turma aprende fica registrado aqui para as próximas, de qualquer curso.</div>' : ''}`;
+    case 'bib': return `<div class="note">${esc(d.bibNote)}</div><h3>Referências básicas</h3>${bibRows(d.basic, d)}<h3 style="margin-top:22px">Referências complementares</h3>${bibRows(d.comp, d)}`;
+    case 'doc': return `<p class="meta">Quem lecionou em cada semestre, com link para o plano de curso daquela turma. ${EX}</p>
+      <table><thead><tr><th>Semestre</th><th>Docente</th><th>Plano de curso</th></tr></thead><tbody>
+      ${d.doc.map((r, i) => `<tr><td class="tw">${r[0]}</td><td>${r[1]}</td><td><button class="ghost" type="button" data-act="plan" data-k="plan-${d.id}-${i}">Ver plano</button>${msgHtml('plan-' + d.id + '-' + i)}</td></tr>`).join('')}</tbody></table>`;
+    case 'provas': return `<p class="meta">Só entram avaliações autorizadas pelo docente ou pelo departamento. ${EX}</p>
+      ${d.provas.length ? d.provas.map((p, i) => `<div class="row"><div><b>${esc(p.f)}</b><div class="meta">Semestre ${p.sem} · autorizado por ${esc(p.aut)}</div></div>
+      <button class="ghost" type="button" data-act="dl" data-k="dl-${d.id}-${i}">Baixar PDF</button>${msgHtml('dl-' + d.id + '-' + i)}</div>`).join('') : '<div class="empty">Nenhuma prova autorizada ainda.</div>'}`;
+    case 'mats': return `<p class="meta">Resumos, mapas mentais e listas resolvidas por estudantes, revisados pelos monitores. ${EX}</p>
+      ${d.mats.length ? d.mats.map(m => { const on = state.liked[m.id];
+        return `<div class="row"><div><b>${esc(m.t)}</b><div class="meta">${esc(m.a)} · ${m.sem} · revisado por monitoria</div></div>
+        <div class="badges" style="margin:0"><button type="button" class="${on ? '' : 'ghost'}" data-act="like" data-k="${m.id}" aria-pressed="${!!on}">Útil · ${m.l + (on ? 1 : 0)}</button>
+        <button type="button" class="danger" data-act="report" data-k="rep-${m.id}">Reportar erro</button></div>${msgHtml('rep-' + m.id)}</div>`; }).join('') : '<div class="empty">Ainda não há materiais.</div>'}
+      <p style="margin-top:18px"><a class="btn" href="#contribuir" data-pre="${d.id}">Contribuir com um material</a></p>`;
+    case 'dicas': return d.dicas.length ? `<ol>${d.dicas.map(t => `<li style="margin:8px 0">${esc(t)}</li>`).join('')}</ol><p class="meta">Dicas de estudantes e monitores. ${EX}</p>` : '<div class="empty">Ainda não há dicas.</div>';
+  }
+  return '';
+}
+function viewDisc(d){
+  return `<section class="band">
+    <a class="crumb" href="#inicio">← Todas as disciplinas</a>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;margin-top:8px">
+      <div><p class="tw meta" style="margin:0">${d.code} · ${d.ch}h ${d.sample ? EX : ''}</p><h1>${esc(d.name)}</h1><p class="meta" style="margin:0">${esc(d.unitFull)}</p></div>
+      ${progStamp(d)}
+    </div>
+    <div class="tabs" role="tablist">${TABS.map(t => `<button type="button" role="tab" id="tab-${t[0]}" aria-selected="${state.tab === t[0]}" data-act="tab" data-k="${t[0]}">${t[1]}</button>`).join('')}</div>
+    <div class="panel" role="tabpanel">${tabBody(d)}</div>
+  </section>`;
+}
+
+function viewContrib(){
+  if (state.sent) return `<section class="band"><div class="panel" style="max-width:640px">
+    <span class="stamp blue">Recebido</span><h2 style="margin-top:14px">Envio simulado — iria para a fila de moderação</h2>
+    <p>Protocolo <b class="tw">${state.sent.p}</b> · ${esc(state.sent.tipo)} para <b>${esc(state.sent.d)}</b>.</p>
+    <p class="meta">No sistema real, um monitor revisaria autoria, direito de compartilhamento e qualidade em até 7 dias, e o material seria publicado com o crédito do autor.</p>
+    <p><button type="button" data-act="again">Enviar outro</button> <a class="btn ghost" href="#coordenacao">Ver a fila no painel</a></p></div></section>`;
+  return `<section class="band"><h1>Contribuir</h1><p class="lead">Envie um resumo, uma lista resolvida ou uma prova antiga autorizada. Todo envio passa pela moderação antes de ser publicado.</p>
+  <form id="cf" class="panel" style="max-width:640px;display:grid;gap:16px" novalidate>
+    <div><label for="c-d">Disciplina</label><select id="c-d" required>${DISC.map(d => `<option value="${d.id}" ${d.id === state.pre ? 'selected' : ''}>${d.code} — ${esc(d.name)}</option>`).join('')}</select></div>
+    <div><label for="c-t">Tipo de material</label><select id="c-t"><option>Resumo</option><option>Mapa mental</option><option>Lista resolvida</option><option>Prova antiga (autorizada)</option><option>Dica</option></select></div>
+    <div><label for="c-f">Arquivo (PDF ou imagem)</label><input id="c-f" type="file" accept=".pdf,image/*"></div>
+    <div><label for="c-a">Seu nome, para o crédito</label><input id="c-a" type="text" autocomplete="off" placeholder="Como quer aparecer"></div>
+    <div><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input id="c-ok" type="checkbox" style="width:22px;min-height:22px;margin-top:2px">
+      <span>Declaro que sou autor(a) do material ou tenho autorização para compartilhá-lo.</span></label>
+      <div id="c-err" class="msg" style="color:var(--red)" role="alert"></div></div>
+    <div><button type="submit">Enviar para moderação</button></div>
+  </form></section>`;
+}
+
+function viewCoord(){
+  const comp = DISC.filter(d => d.prog === 'completo').length;
+  const allRefs = DISC.flatMap(d => [...d.basic, ...d.comp].map(b => ({...b, d})));
+  const notIn = allRefs.filter(b => b.st === 'nao');
+  const noLink = allRefs.filter(b => b.st === 'semvinc').length;
+  const pend = state.queue.filter(q => q.st === 'pendente').length;
+  const sem = [['2025.1',14],['2025.2',22],['2026.1',31],['2026.2',38]], max = 40;
+  const noProg = DISC.filter(d => d.prog === 'ausente');
+  return `<section class="band"><h1>Painel da coordenação</h1><p class="lead">O que a coordenação acompanha para manter o repositório vivo e cobrar o preenchimento no SIGAA.</p>
+  <div class="kpis">
+    <div class="kpi"><span class="meta">Disciplinas com programa no SIGAA</span><b>${Math.round(comp / DISC.length * 100)}%</b><span class="meta">${comp} de ${DISC.length}</span></div>
+    <div class="kpi"><span class="meta">Livros da bibliografia fora do acervo</span><b>${notIn.length}</b><span class="meta">de ${allRefs.length} referências</span></div>
+    <div class="kpi"><span class="meta">Referências sem vínculo com o acervo</span><b>${noLink}</b><span class="meta">dado real da ADME99</span></div>
+    <div class="kpi"><span class="meta">Materiais aguardando moderação</span><b>${pend}</b><span class="meta">prazo: 7 dias</span></div>
+  </div>
+  <div class="cols">
+    <div class="panel"><h2>Fila de moderação</h2>${state.queue.map(q => `<div class="row"><div><b>${q.tipo}</b> · <span class="tw">${q.d}</span><div class="meta">${esc(q.a)} ${EX}</div></div>
+      ${q.st === 'pendente' ? `<div class="badges" style="margin:0"><button type="button" data-act="mod" data-k="${q.id}" data-v="aprovado">Aprovar</button><button type="button" class="danger" data-act="mod" data-k="${q.id}" data-v="rejeitado">Rejeitar</button></div>`
+      : `<span class="pill ${q.st === 'aprovado' ? 'blue' : 'red'}">${q.st === 'aprovado' ? 'Aprovado e publicado' : 'Rejeitado'}</span>`}</div>`).join('')}</div>
+    <div class="panel"><h2>Materiais publicados por semestre ${EX}</h2>${sem.map(s => `<div class="bar"><span class="tw">${s[0]}</span><span class="b" style="width:${s[1] / max * 100}%"></span><span class="n">${s[1]}</span></div>`).join('')}</div>
+  </div>
+  <div class="panel" style="margin-top:18px"><h2>Disciplinas sem programa no SIGAA</h2>
+    ${noProg.map(d => `<div class="row"><div><a href="#disciplina-${d.id}"><b class="tw">${d.code}</b> ${esc(d.name)}</a> ${d.sample ? EX : ''}<div class="meta">${esc(d.unitFull)}</div></div><span class="pill red">Cobrar programa do departamento</span></div>`).join('')}
+    <p style="margin-top:16px"><button type="button" data-act="purchase">Gerar lista de compra para a biblioteca</button></p>
+    ${state.purchase ? `<div class="note"><b>Lista de compra (simulada)</b> — livros citados em bibliografias que não constam no acervo:<ul>${notIn.map(b => `<li>${esc(b.t)} <span class="meta">(${b.d.code})</span></li>`).join('')}</ul>
+      <button type="button" class="ghost" data-act="copy">Copiar lista</button> <span class="ok" role="status">${esc(state.copied)}</span></div>` : ''}
+  </div></section>`;
+}
+
+function viewAbout(){
+  const steps = [['Envio','Estudante, monitor ou docente envia o material pelo formulário.'],['Moderação','Monitores conferem autoria, direito de compartilhar e qualidade.'],['Publicação','O material entra na ficha da disciplina, com crédito ao autor.'],['Revisão','A cada semestre, a coordenação retira o que ficou desatualizado.']];
+  return `<section class="band"><h1>Sobre o Disciplina Aberta</h1>
+  <p class="lead">O que se sabe sobre cada disciplina está espalhado entre o SIGAA, a biblioteca, os professores e os grupos de estudantes. No SIGAA, disciplinas como Economia da Inovação (ADME99) e Laboratório de Programação II (MATA80) aparecem sem programa cadastrado, e a bibliografia não se liga ao acervo. A cada troca de professor ou de turma, esse conhecimento se perde e é produzido de novo.</p>
+  <h2 style="margin-top:28px">Como funciona</h2>
+  <div class="flow">${steps.map((s, i) => `<div class="fc"><div class="top"><b>${i + 1}</b><span class="tw">${s[0]}</span></div><p style="line-height:1.5;margin-top:10px">${s[1]}</p></div>`).join('')}</div>
+  <h2 style="margin-top:28px">Quem mantém</h2>
+  <div class="panel"><table class="stack"><thead><tr><th>Papel</th><th>Quem</th><th>Responsabilidade</th></tr></thead><tbody>
+    <tr><td>Dono</td><td>Coordenação de curso</td><td>Manter ficha, histórico de docentes e planos atualizados; cobrar o programa no SIGAA.</td></tr>
+    <tr><td>Moderação</td><td>Monitores (Programa de Monitoria) e diretório acadêmico</td><td>Revisar envios em até 7 dias.</td></tr>
+    <tr><td>Apoio</td><td>Biblioteca</td><td>Cruzar bibliografias com o acervo e usar a lista de compra.</td></tr>
+    <tr><td>Contribuição</td><td>Professores e estudantes</td><td>Enviar planos, provas autorizadas e materiais.</td></tr>
+  </tbody></table></div>
+  <p class="meta" style="margin-top:18px">Protótipo do trabalho de Economia da Inovação. Dados de ADME99, MATA02 e MATA80 consultados no SIGAA em 06/12/2026; o restante está marcado como exemplo. Nenhuma função envia ou grava dados.</p></section>`;
+}
+
+const app = document.getElementById('app');
+function render(){
+  const h = (location.hash || '#inicio').slice(1);
+  let r = h;
+  if (h.startsWith('disciplina-')){
+    const d = byId(h.slice(11));
+    app.innerHTML = d ? viewDisc(d) : '<section class="band"><h1>Disciplina não encontrada</h1><a href="#inicio">Voltar</a></section>';
+    r = 'inicio';
+  } else if (h === 'contribuir') app.innerHTML = viewContrib();
+  else if (h === 'coordenacao') app.innerHTML = viewCoord();
+  else if (h === 'sobre') app.innerHTML = viewAbout();
+  else { r = 'inicio'; app.innerHTML = viewHome(); renderResults(); }
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === r));
+  for (const c of document.querySelectorAll('.stack td:not([data-l])')){ const i = c.cellIndex; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; }
+}
+
+let lastHash = location.hash;
+window.addEventListener('hashchange', () => {
+  if (location.hash !== lastHash && location.hash.startsWith('#disciplina-')) state.tab = 'geral';
+  lastHash = location.hash; state.msg = {}; state.err = ''; render(); window.scrollTo(0, 0);
+});
+
+app.addEventListener('input', e => {
+  if (e.target.id === 'q'){ state.q = e.target.value; renderResults(); }
+});
+app.addEventListener('change', e => {
+  if (e.target.id === 'fu'){ state.unit = e.target.value; renderResults(); }
+  if (e.target.id === 'fcu'){ state.course = e.target.value; renderResults(); }
+});
+app.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id !== 'cf') return;
+  if (!document.getElementById('c-ok').checked){ document.getElementById('c-err').textContent = 'Marque a declaração de direito de compartilhar para enviar.'; return; }
+  const d = byId(document.getElementById('c-d').value);
+  state.sent = {d: d.code + ' — ' + d.name, tipo: document.getElementById('c-t').value, p: 'DA-2026-' + String(40 + state.queue.length).padStart(4, '0')};
+  state.queue.push({id: 'q' + (state.queue.length + 1), d: d.code, tipo: state.sent.tipo, a: document.getElementById('c-a').value || 'Anônimo', st: 'pendente'});
+  state.err = ''; render();
+});
+app.addEventListener('click', e => {
+  const pre = e.target.closest('[data-pre]');
+  if (pre) state.pre = pre.dataset.pre;
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const k = b.dataset.k, act = b.dataset.act;
+  if (act === 'tab'){ state.tab = k; state.msg = {}; render(); document.getElementById('tab-' + k)?.focus(); return; }
+  if (act === 'clear'){ state.q = ''; state.unit = ''; state.course = ''; render(); return; }
+  if (act === 'like'){ state.liked[k] = !state.liked[k]; }
+  if (act === 'report') state.msg[k] = 'Obrigado. O aviso iria para os monitores moderadores (simulação).';
+  if (act === 'buy') state.msg[k] = 'Sugestão de compra simulada: iria para a biblioteca.';
+  if (act === 'suggest-ref') state.msg[k] = 'Sugestão simulada: iria para a coordenação revisar.';
+  if (act === 'dl') state.msg[k] = 'Download simulado: nenhum arquivo existe neste protótipo.';
+  if (act === 'plan') state.msg[k] = 'Abriria o plano de curso desta turma (simulação).';
+  if (act === 'again'){ state.sent = null; }
+  if (act === 'mod'){ const q = state.queue.find(x => x.id === k); if (q) q.st = b.dataset.v; }
+  if (act === 'purchase'){ state.purchase = true; state.copied = ''; }
+  if (act === 'copy'){
+    const txt = [...app.querySelectorAll('.note li')].map(li => li.textContent).join('\n');
+    const fail = () => { state.copied = 'Não foi possível copiar aqui.'; render(); };
+    try { navigator.clipboard.writeText(txt).then(() => { state.copied = 'Lista copiada.'; render(); }, fail); } catch (err) { fail(); }
+    return;
+  }
+  render();
+});
+
+render();
+}
+</script>
+</body>
+</html>
