@@ -92,6 +92,12 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .flow .fc .top b{font-size:28px;color:var(--red)}
 .ok{color:var(--blue);font-weight:600}
 .crumb{display:inline-flex;min-height:44px;align-items:center}
+.mb{display:block;position:relative;height:22px;background:var(--gray-bg);border-radius:4px;min-width:90px}
+.mb i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--blue);border-radius:4px}
+.mb.r i{background:var(--red)}
+.mb b{position:relative;padding-left:8px;font-size:13px;line-height:22px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.fb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}.flow{grid-template-columns:minmax(0,1fr)}nav{margin-left:0}
@@ -110,6 +116,7 @@ summary{cursor:pointer;font-weight:650;padding:8px 0}form label{display:grid;gap
   <a class="logo" href="#inicio"><i></i>Disciplina Aberta</a>
   <nav id="nav">
     <a href="#inicio" data-r="inicio">Disciplinas</a>
+    <a href="#cobertura" data-r="cobertura">Cobertura</a>
     <a href="#contribuir" data-r="contribuir">Contribuir</a>
     <a href="#coordenacao" data-r="coordenacao">Acesso restrito</a>
     <a href="#sobre" data-r="sobre">Sobre</a>
@@ -131,7 +138,8 @@ const DISC = [
      {t:'Economia da Inovação Tecnológica', tipo:'Artigo', st:'semvinc'},
      {t:'Economia da Inovação Tecnológica', tipo:'Artigo', st:'semvinc'},
      {t:'Fundamentos de Economia e Gestão da Inovação', tipo:'Artigo', st:'semvinc'}],
-   bibNote:'Dados reais da turma 2026.2 no SIGAA: Referências Básicas vazias; 3 artigos complementares, nenhum marcado como existente na biblioteca.',
+   bibNote:'Dados reais da turma 2026.2 no SIGAA: Referências Básicas vazias; 3 artigos complementares, nenhum marcado como existente na biblioteca. A disciplina não consta no módulo Plano de Ensino do Pergamum.',
+   fontes:{sigaa:'Sem programa cadastrado', plano:'Existe na turma virtual 2026.2, visível só para matriculados', perg:'Disciplina não cadastrada no Plano de Ensino', ava:'4 ambientes, cada um com chave de inscrição'},
    doc:[['2026.2','Docente A'],['2026.1','Docente B'],['2025.2','Docente A']],
    provas:[{f:'Prova — 2025.2', sem:'2025.2', aut:'Docente A'},{f:'Roteiro do trabalho em grupo — 2025.2', sem:'2025.2', aut:'Docente A'}],
    mats:[{id:'m1', t:'Resumo: sistemas nacionais de inovação', a:'Estudante 1', sem:'2026.2', l:14},{id:'m2', t:'Mapa mental: inovação aberta', a:'Estudante 2', sem:'2026.2', l:9},{id:'m3', t:'Glossário de economia da inovação', a:'Estudante 3', sem:'2025.2', l:21}],
@@ -140,26 +148,34 @@ const DISC = [
    ementa:'Funções polinomiais e racionais; interpolação; limite e continuidade; derivada e suas propriedades; extremos e polinômio de Taylor; gráficos; integral definida e cálculo de primitivas.',
    cursos:[['Ciência da Computação','obrigatória'],['Sistemas de Informação','obrigatória'],['Ciência e Tecnologia','obrigatória']], cursosSample:true,
    basic:[
-     {t:'STEWART, J. Cálculo, vol. 1', tipo:'Livro', st:'disp', n:12, s:true},
-     {t:'GUIDORIZZI, H. Um Curso de Cálculo', tipo:'Livro', st:'disp', n:8, s:true},
-     {t:'LEITHOLD, L. O Cálculo com Geometria Analítica, vol. 1', tipo:'Livro', st:'disp', n:3, s:true},
-     {t:'FLEMMING, D. Cálculo A', tipo:'Livro', st:'nao', s:true}],
+     {t:'FLEMMING, Diva. Cálculo A', tipo:'SIGAA · "Outros"', st:'semvinc'},
+     {t:'IEZZI, Gelson. Fundamentos de Matemática Elementar, vol. VIII', tipo:'SIGAA · "Outros"', st:'semvinc'},
+     {t:'MUNEM, M. Cálculo, vol. I', tipo:'SIGAA · "Outros"', st:'semvinc'},
+     {t:'SEELEY, R. Cálculo de uma Variável', tipo:'SIGAA · "Outros"', st:'semvinc'},
+     {t:'BOULOS, Paulo. Introdução ao Cálculo, vol. I', tipo:'SIGAA · "Outros"', st:'semvinc'}],
    comp:[
-     {t:'APOSTOL, T. M. Cálculo, vol. 1', tipo:'Livro', st:'disp', n:2, s:true},
-     {t:'LANG, S. Cálculo, vol. 1', tipo:'Livro', st:'nao', s:true},
-     {t:'SIMMONS, G. Cálculo com Geometria Analítica, vol. 1', tipo:'Livro', st:'disp', n:4, s:true}],
-   bibNote:'O programa 2025.2 no SIGAA lista 16 referências, todas cadastradas como "Outros". Aqui aparecem 7; a divisão básica/complementar e a situação no acervo são exemplo.',
+     {t:'LANG, Serge. Cálculo: funções de uma variável. 2. ed. LTC, 1983', tipo:'Pergamum · Plano de Ensino', st:'disp', n:2}],
+   perg:{obras:32, ex:1217, le2:9},
+   bibNote:'Duas listas que não se comunicam: o programa 2025.2 no SIGAA tem 16 referências, todas como "Outros" e sem vínculo com o acervo (5 aparecem abaixo); o Plano de Ensino do Pergamum vincula 32 obras, numa lista própria. Uma delas aparece abaixo como exemplo.',
+   fontes:{sigaa:'Programa 2025.2 com 16 referências, nenhuma ligada ao acervo', plano:'Não há plano nas turmas anteriores a 2025.2', perg:'32 obras, 1.217 exemplares; 9 com até 2 exemplares', ava:'56 ambientes separados, com 3 padrões de nome'},
    doc:[['2026.2','Docente C'],['2026.1','Docente D'],['2025.2','Docente C']],
    provas:[{f:'Prova 1 — 2025.2', sem:'2025.2', aut:'Departamento'},{f:'Lista 3: derivadas — 2025.2', sem:'2025.2', aut:'Docente C'},{f:'Prova final — 2025.1', sem:'2025.1', aut:'Departamento'}],
    mats:[{id:'m4', t:'Resumo: regras de derivação', a:'Estudante 4', sem:'2026.1', l:33},{id:'m5', t:'Lista resolvida: limites', a:'Estudante 5', sem:'2025.2', l:27}],
    dicas:['Revise funções e trigonometria do ensino médio antes de começar.','Faça listas toda semana: o conteúdo é cumulativo.']},
   {id:'mata80', code:'MATA80', name:'Laboratório de Programação II', unit:'Instituto de Computação', unitFull:'Instituto de Computação', ch:45, prog:'ausente', sample:false,
    ementa:'', cursos:[['Ciência da Computação','obrigatória'],['Sistemas de Informação','obrigatória']], cursosSample:true,
-   basic:[], comp:[], bibNote:'O levantamento registrou ausência de programa no SIGAA. Nenhuma referência foi incluída nesta ficha.',
+   basic:[], comp:[], bibNote:'Sem programa no SIGAA e sem cadastro no Plano de Ensino do Pergamum: não há bibliografia pública em nenhum dos dois sistemas.',
+   fontes:{sigaa:'Sem programa cadastrado', plano:'Existe na turma virtual 2026.2, visível só para matriculados', perg:'Sem bibliografia vinculada', ava:'3 ambientes, cada um com chave de inscrição'},
    doc:[['2026.2','Docente E'],['2026.1','Docente E']],
    provas:[{f:'Enunciado do projeto — 2026.1', sem:'2026.1', aut:'Docente E'}],
    mats:[{id:'m6', t:'Guia de configuração do ambiente', a:'Estudante 6', sem:'2026.2', l:18}],
    dicas:['Comece o projeto cedo e use controle de versão desde a primeira semana.']},
+  {id:'mata48', code:'MATA48', name:'Arquitetura de Computadores', unit:'Instituto de Computação', unitFull:'Departamento de Ciência da Computação (IC)', ch:null, prog:'ausente', sample:false,
+   ementa:'', cursos:[['Ciência da Computação','obrigatória']],
+   basic:[], comp:[], perg:{obras:11, ex:125, le2:5},
+   bibNote:'Sem programa no SIGAA, mas o módulo Plano de Ensino do Pergamum vincula 11 obras a esta disciplina. A bibliografia existe, só que num sistema que o estudante não consulta ao se matricular.',
+   fontes:{sigaa:'Sem programa cadastrado', plano:'Não há plano nas turmas anteriores a 2025.2', perg:'11 obras, 125 exemplares; 5 com até 2 exemplares', ava:'4 ambientes, com 2 padrões de nome'},
+   doc:[['2026.2','Docente I']], provas:[], mats:[], dicas:[]},
   {id:'exm110', code:'EXM110', name:'Introdução à Lógica de Programação', unit:'Instituto de Computação', unitFull:'Instituto de Computação', ch:60, prog:'completo', sample:true,
    ementa:'Algoritmos, variáveis, estruturas de controle, funções e vetores.', cursos:[['Ciência e Tecnologia','obrigatória']],
    basic:[{t:'Livro-texto de algoritmos', tipo:'Livro', st:'disp', n:6, s:true}], comp:[], bibNote:'Disciplina fictícia.',
@@ -177,7 +193,9 @@ const byId = id => DISC.find(d => d.id === id);
 const units = [...new Set(DISC.map(d => d.unit))].sort();
 const courses = [...new Set(DISC.flatMap(d => d.cursos.map(c => c[0])))].sort();
 
-const state = {q:'', unit:'', course:'', tab:'geral', pre:'', moderator:false, sent:null};
+const state = {q:'', unit:'', course:'', tab:'geral', pre:'', moderator:false, sent:null, ped:{}, fb:{}};
+const sig = (obj, id, k) => ((obj[id] ||= {})[k] ||= 0, obj[id][k]);
+const hours = d => d.ch ? ` · ${d.ch}h` : '';
 const records = [];
 function addRecord(d, title, category, author, semester, description, status='Publicado'){
   records.push({id:records.length+1, d, title, category, author, semester, description, status});
@@ -195,10 +213,11 @@ const progStamp = d => d.prog === 'ausente'
   : '<span class="stamp blue">Programa completo no SIGAA</span>';
 function card(d){
   return `<a class="dc" href="#disciplina-${d.id}"><div class="fc">
-    <div class="top"><span class="tw"><b>${d.code}</b> · ${d.ch}h</span>${d.sample ? EX : ''}</div>
+    <div class="top"><span class="tw"><b>${d.code}</b>${hours(d)}</span>${d.sample ? EX : ''}</div>
     <h3>${esc(d.name)}</h3>
     <p class="meta">${esc(d.unitFull)}</p>
     <div class="badges">${d.prog === 'ausente' ? '<span class="pill red">Programa no SIGAA: ausente</span>' : '<span class="pill blue">Programa no SIGAA: completo</span>'}
+      ${d.perg ? `<span class="pill blue">Acervo: ${d.perg.obras} obras</span>` : (d.sample ? '' : '<span class="pill red">Sem bibliografia no acervo</span>')}
       <span class="pill">${records.filter(r=>r.d===d.id && r.status==="Publicado").length} materiais</span></div>
   </div></a>`;
 }
@@ -208,13 +227,14 @@ function viewHome(){
   return `<section class="band hero">
     <div>
       <h1>Acervo de disciplinas</h1>
-      <p class="lead">Consulte planos e materiais de diferentes semestres, inclusive antes da matrícula. A consulta é pública e gratuita.</p>
+      <p class="lead">Programa do SIGAA, plano de cada semestre, bibliografia com exemplares do Pergamum e materiais autorizados, numa só ficha por disciplina. Pública e gratuita, inclusive antes da matrícula.</p>
+      <p class="meta">Hoje só 43% dos componentes têm programa público e 12% mostram bibliografia (levantamento de 11/12/2026, 101 componentes). <a href="#cobertura">Ver cobertura</a></p>
       <div class="search"><input id="q" type="search" placeholder="Buscar por nome ou código, ex.: ADME99" value="${esc(state.q)}" aria-label="Buscar disciplina"></div>
     </div>
     <div class="pile" aria-hidden="true">
       <div class="fc back"></div>
       <div class="fc">
-        <div class="top"><span class="tw"><b>${a.code}</b></span><span class="tw">${a.ch}h</span></div>
+        <div class="top"><span class="tw"><b>${a.code}</b></span><span class="tw">${a.ch ? a.ch + 'h' : ''}</span></div>
         <p class="tw"><b>${a.name}</b></p>
         <p class="tw">${a.unitFull}</p>
         <p class="tw">${a.ementa}</p>
@@ -254,25 +274,45 @@ function preview(r, moderation=false){
     ${moderation ? actions.map(action=>`<button type="button" data-act="decision" data-id="${r.id}" data-value="${action}">${action}</button>`).join(' ') : ''}</details>`;
 }
 function tabBody(d){
-  if(state.tab==='bib') return `<h2>Bibliografia</h2><p>${esc(d.bibNote)}</p>${[...d.basic,...d.comp].map(b=>`<p>${esc(b.t)} · ${esc(b.tipo)}</p>`).join('')}`;
-  if(state.tab==='doc') return '<h2>Ofertas e planos</h2><p>Histórico e planos demonstrativos.</p>'+d.doc.map(([sem,teacher])=>
+  if(state.tab==='bib'){
+    const st = b => b.st==='disp' ? (b.n<=2 ? `<span class="pill red">${b.n} exemplar${b.n>1?'es':''}</span>` : `<span class="pill blue">${b.n} exemplares</span>`)
+      : b.st==='semvinc' ? '<span class="pill">Sem vínculo com o acervo</span>' : '<span class="pill red">Não localizado no acervo</span>';
+    const rows=[...d.basic,...d.comp];
+    return `<h2>Bibliografia</h2><p>${esc(d.bibNote)}</p>
+      ${d.perg ? `<div class="note"><b>Pergamum, Plano de Ensino:</b> ${d.perg.obras} obras vinculadas, ${d.perg.ex.toLocaleString('pt-BR')} exemplares no sistema. ${d.perg.le2} obras têm até 2 exemplares.</div>` : ''}
+      ${rows.length ? `<table class="stack"><thead><tr><th>Obra</th><th>Origem</th><th>Acervo</th></tr></thead><tbody>${rows.map(b=>`<tr><td>${esc(b.t)}</td><td>${esc(b.tipo)}</td><td>${st(b)}</td></tr>`).join('')}</tbody></table>` : ''}
+      ${d.perg || d.sample ? '' : `<div class="fb"><button class="ghost" type="button" data-act="ped" data-k="bib" data-id="${d.id}">Pedir à biblioteca o vínculo da bibliografia</button><span class="meta">${sig(state.ped,d.id,'bib')} pedidos nesta sessão</span></div>`}`;
+  }
+  if(state.tab==='doc') return '<h2>Ofertas e planos</h2><p>Planos publicados com autorização do docente, um por semestre. Histórico e planos demonstrativos.</p>'+(d.sample?'':'<div class="note">Hoje o plano fica na turma virtual, visível só para matriculados, e nenhuma turma anterior a 2025.2 guarda plano no SIGAA. Aqui ele permanece consultável nos semestres seguintes.</div>')+d.doc.map(([sem,teacher])=>
     `<details><summary>${sem} · ${teacher} · Ver plano</summary><p>Plano ilustrativo de ${esc(d.name)}. A sequência prevê leitura da bibliografia, discussão em aula e atividade de revisão.</p></details>`).join('');
   if(state.tab==='acervo'){
     const items=records.filter(r=>r.d===d.id && r.status==='Publicado').sort((a,b)=>b.semester.localeCompare(a.semester));
     return '<h2>Materiais por semestre</h2><p>Abra um item para consultar a prévia ilustrativa e a autoria.</p>'+ (items.map(r=>preview(r)).join('') || '<p>Nenhum material publicado.</p>')+
       `<p><a class="btn" href="#contribuir" data-pre="${d.id}">Contribuir nesta disciplina</a></p>`;
   }
-  return `<h2>Ementa</h2><p>${esc(d.ementa || 'Ementa indisponível neste recorte.')}</p><p>${esc(d.unitFull)} · ${d.ch} horas</p><p>Cursos atendidos ${d.cursosSample||d.sample?EX:''}: ${d.cursos.map(c=>esc(c[0])).join(', ')}.</p><p class="meta">${d.sample?'Ficha fictícia.':'Situação do programa observada pelo grupo no SIGAA em 06/12/2026.'}</p>`;
+  const fontes = d.fontes ? `<h2 style="margin-top:24px">Onde está cada informação hoje</h2>
+    <table class="stack"><thead><tr><th>Peça</th><th>Sistema</th><th>Situação em 11/12/2026</th></tr></thead><tbody>
+    <tr><td>Programa</td><td>SIGAA, portal público</td><td>${esc(d.fontes.sigaa)}</td></tr>
+    <tr><td>Plano da turma</td><td>SIGAA, turma virtual</td><td>${esc(d.fontes.plano)}</td></tr>
+    <tr><td>Bibliografia no acervo</td><td>Pergamum, Plano de Ensino</td><td>${esc(d.fontes.perg)}</td></tr>
+    <tr><td>Materiais</td><td>AVA/Moodle</td><td>${esc(d.fontes.ava)}</td></tr></tbody></table>
+    <p class="meta">A ficha reúne essas peças e preserva o histórico por semestre.</p>` : '';
+  return `<h2>Ementa</h2><p>${esc(d.ementa || 'Ementa indisponível: o componente não tem programa cadastrado no SIGAA.')}</p><p>${esc(d.unitFull)}${d.ch ? ' · ' + d.ch + ' horas' : ''}</p><p>Cursos atendidos ${d.cursosSample||d.sample?EX:''}: ${d.cursos.map(c=>esc(c[0])).join(', ')}.</p><p class="meta">${d.sample?'Ficha fictícia.':'Situação observada pelo grupo no SIGAA, no Pergamum e no AVA em 11/12/2026.'}</p>${fontes}`;
 }
 function viewDisc(d){
   return `<section class="band">
     <a class="crumb" href="#inicio">← Todas as disciplinas</a>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;margin-top:8px">
-      <div><p class="tw meta" style="margin:0">${d.code} · ${d.ch}h ${d.sample ? EX : ''}</p><h1>${esc(d.name)}</h1><p class="meta" style="margin:0">${esc(d.unitFull)}</p></div>
+      <div><p class="tw meta" style="margin:0">${d.code}${hours(d)} ${d.sample ? EX : ''}</p><h1>${esc(d.name)}</h1><p class="meta" style="margin:0">${esc(d.unitFull)}</p></div>
       ${progStamp(d)}
     </div>
     <div class="tabs" aria-label="Seções da disciplina" role="group">${TABS.map(t => `<button type="button" id="tab-${t[0]}" aria-pressed="${state.tab === t[0]}" data-act="tab" data-k="${t[0]}">${t[1]}</button>`).join('')}</div>
+    ${d.prog==='ausente' && !d.sample ? `<div class="alert">Este componente não tem programa público no SIGAA, embora a LDB (art. 47, § 1º) mande divulgá-lo antes de cada período letivo.
+      <div class="fb"><button type="button" data-act="ped" data-k="prog" data-id="${d.id}">Pedir o programa ao departamento</button><span class="meta">${sig(state.ped,d.id,'prog')} pedidos nesta sessão</span></div></div>` : ''}
     <div class="panel">${tabBody(d)}</div>
+    <div class="fb panel" style="margin-top:18px"><span>Esta ficha respondeu o que você precisava saber antes da matrícula?</span>
+      <button class="ghost" type="button" data-act="fb" data-k="sim" data-id="${d.id}">Sim (${sig(state.fb,d.id,'sim')})</button>
+      <button class="ghost" type="button" data-act="fb" data-k="nao" data-id="${d.id}">Não (${sig(state.fb,d.id,'nao')})</button></div>
   </section>`;
 }
 
@@ -297,8 +337,38 @@ function viewCoord(){
       return `<section class="panel"><h2>${['Fila de análise','Publicados','Rejeitados','Retirados'][i]}</h2>${items.map(r=>preview(r,true)).join('')||'<p>Nenhum item.</p>'}</section>`;
     }).join('')}</section>`;
 }
+// Levantamento de 11/12/2026 (docs/dados/levantamento.csv): [departamento, componentes, com programa, com bibliografia]
+const COB_AL = [
+  ['Saúde da Família e T.O. (FMB)',4,4,0],['Fonoaudiologia (IMRS)',4,4,1],['Biointeração (ICS)',4,4,0],['Odontologia Social e Pediátrica',4,4,1],
+  ['Economia (FCE)',4,4,0],['Análises Bromatológicas (FFAR)',4,4,0],['Zootecnia (EMEVZ)',4,3,3],['História (FFCH)',4,3,0],
+  ['Música',4,2,1],['Técnicas do Espetáculo',4,2,0],['Dança',4,1,0],['Física Geral (IFIS)',4,1,0],['Documentação e Informação (ICI)',4,1,0],
+  ['Química Orgânica (IQUI)',4,0,0],['Med. Vet. Preventiva (EMEVZ)',4,0,0],['Análises Clínicas (FFAR)',4,0,0]];
+const COB_CC = [['Ciência da Computação (IC)',23,0,0],['Computação Interdisciplinar (IC)',3,0,0],['Matemática (IME)',6,4,4],['Estatística (IME)',1,1,1],['Física (IF)',2,0,0],['Sociologia (FFCH)',1,1,1],['Administração (EADM)',1,0,0]];
+const mb = (a, n, red) => `<span class="mb${red?' r':''}" style="--w:${Math.round(100*a/n)}%"><i></i><b>${a} de ${n}</b></span>`;
+const cobRows = rows => rows.map(([u,n,p,b])=>`<tr><td>${esc(u)}</td><td>${mb(p,n)}</td><td>${mb(b,n,true)}</td></tr>`).join('');
+function viewCob(){
+  const sinais = DISC.filter(d=>!d.sample).map(d=>`<tr><td>${d.code}</td><td>${sig(state.ped,d.id,'prog')}</td><td>${sig(state.ped,d.id,'bib')}</td><td>${sig(state.fb,d.id,'sim')} sim · ${sig(state.fb,d.id,'nao')} não</td></tr>`).join('');
+  return `<section class="band"><h1>Cobertura por departamento</h1>
+    <p class="lead">O painel mostra a cada departamento e colegiado o que falta publicar. Os dados são reais, do levantamento de 11/12/2026 com 101 componentes.</p>
+    <div class="kpis">
+      <div class="kpi"><b>43%</b><span>têm programa público no SIGAA</span></div>
+      <div class="kpi"><b>12%</b><span>mostram alguma bibliografia</span></div>
+      <div class="kpi"><b>6%</b><span>têm bibliografia no Plano de Ensino do Pergamum</span></div>
+      <div class="kpi"><b>0 de 30</b><span>ambientes do AVA aceitam visitante</span></div>
+    </div>
+    <div class="cols">
+      <div class="panel"><h2>Amostra aleatória</h2><p class="meta">16 departamentos com turmas em 2026.2, 4 componentes sorteados em cada.</p>
+        <table class="stack"><thead><tr><th>Departamento</th><th>Programa</th><th>Bibliografia</th></tr></thead><tbody>${cobRows(COB_AL)}</tbody></table></div>
+      <div class="panel"><h2>Percurso de Ciência da Computação</h2><p class="meta">37 componentes de 7 departamentos. 11 são ofertados fora do IC.</p>
+        <table class="stack"><thead><tr><th>Departamento</th><th>Programa</th><th>Bibliografia</th></tr></thead><tbody>${cobRows(COB_CC)}</tbody></table>
+        <div class="note">A falta de programa é desigual: vai de 4 em 4 a 0 em 4. A falta de bibliografia é geral: 12 dos 16 departamentos sorteados não têm nenhuma.</div></div>
+    </div>
+    <div class="panel" style="margin-top:18px"><h2>Sinais de demanda nesta sessão</h2><p class="meta">Num piloto, os pedidos e as respostas "esta ficha ajudou?" medem a demanda que o levantamento não mediu. Aqui são simulados e se perdem ao recarregar.</p>
+      <table class="stack"><thead><tr><th>Disciplina</th><th>Pedidos de programa</th><th>Pedidos de vínculo com o acervo</th><th>A ficha ajudou?</th></tr></thead><tbody>${sinais}</tbody></table></div>
+  </section>`;
+}
 function viewAbout(){
-  return '<section class="band"><h1>Sobre o Disciplina Aberta</h1><div class="panel"><p>Proposta estudantil do Grupo 2 de Economia da Inovação da UFBA. A ficha reúne várias ofertas para consulta pública antes, durante e depois da matrícula.</p><p>A coordenação poderia apoiar a curadoria mediante acordo. A participação de estudantes e docentes pode ser avaliada em um piloto. Nesta demonstração os documentos e decisões são fictícios.</p></div></section>';
+  return '<section class="band"><h1>Sobre o Disciplina Aberta</h1><div class="panel"><p>Proposta estudantil do Grupo 2 de Economia da Inovação da UFBA. A ficha reúne várias ofertas para consulta pública antes, durante e depois da matrícula.</p><p>As peças já existem, mas estão separadas: o programa no SIGAA, o plano na turma virtual (fechado), a bibliografia no Pergamum e os materiais no AVA. A ficha é uma camada pública sobre esses sistemas. Começa pelos documentos que já são obrigatórios, programa e plano aprovado pelo departamento, e só depois recebe materiais voluntários, sempre com autorização e curadoria.</p><p>A coordenação poderia apoiar a curadoria mediante acordo. A participação de estudantes e docentes pode ser avaliada em um piloto. Nesta demonstração, planos, materiais, pedidos e decisões são fictícios. Os números de cobertura são reais.</p></div></section>';
 }
 const app = document.getElementById('app');
 function render(){
@@ -312,6 +382,7 @@ function render(){
   } else if (h === 'contribuir') app.innerHTML = viewContrib();
   else if (h === 'coordenacao') app.innerHTML = viewCoord();
   else if (h === 'sobre') app.innerHTML = viewAbout();
+  else if (h === 'cobertura') app.innerHTML = viewCob();
   else { r = 'inicio'; app.innerHTML = viewHome(); renderResults(); }
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === r));
   for (const c of document.querySelectorAll('.stack td:not([data-l])')){ const i = c.cellIndex; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; }
@@ -349,6 +420,8 @@ app.addEventListener('click', e=>{
   if(act==='clear'){state.q='';state.unit='';state.course='';}
   if(act==='again') state.sent=null;
   if(act==='login') state.moderator=true;
+  if(act==='ped'){ state.ped[b.dataset.id][b.dataset.k]++; notify(b.dataset.k==='prog' ? 'Pedido de programa registrado (simulação).' : 'Pedido à biblioteca registrado (simulação).'); }
+  if(act==='fb'){ state.fb[b.dataset.id][b.dataset.k]++; notify('Obrigado pelo retorno (simulação).'); }
   if(act==='logout'){state.moderator=false;location.hash='inicio';}
   if(act==='decision' && state.moderator){
     const item=records.find(r=>r.id===Number(b.dataset.id));
@@ -358,7 +431,7 @@ app.addEventListener('click', e=>{
     }
   }
   render();
-  if(act==='tab') document.getElementById('tab-'+state.tab).focus(); else app.focus();
+  if(act==='tab') document.getElementById('tab-'+state.tab).focus(); else if(act!=='ped' && act!=='fb') app.focus();
 });
 
 render();
