@@ -2,7 +2,7 @@
 
 **Grupo 2 · ADME99 Economia da Inovação · Universidade Federal da Bahia (UFBA) · 2026.2**
 
-Tema: contexto da inovação na universidade. Apresentação em **14/12/2026**.
+Tema: contexto da inovação na universidade. Apresentação em **14/12/2026**, com duração máxima de 30 minutos.
 
 **Integrantes:** Anderson Reis, Guilherme Ribeiro, Isabela Gonçalves, José Vitor Sena, Pedro Henrique Moreira e Ruan Santos.
 
@@ -10,11 +10,15 @@ Tema: contexto da inovação na universidade. Apresentação em **14/12/2026**.
 
 Onde encontrar materiais de uma disciplina antes da matrícula ou depois do semestre? Planos, provas autorizadas, listas e resumos podem estar distribuídos entre sistemas institucionais, ambientes de ensino, drives, grupos de mensagens e arquivos pessoais. A troca de turma ou docente pode dificultar o acesso. A dependência de veteranos, o acesso desigual, o retrabalho docente e as dificuldades de aprendizagem entre unidades são hipóteses a investigar.
 
+Em ADME99, o professor disponibilizou materiais e plano de curso. Os resumos de estudantes circularam no grupo da turma, cujo acesso pode se perder entre semestres, conforme relato registrado no [diagnóstico](docs/diagnostico.md).
+
 O gargalo administrativo envolve organizar, preservar e dar acesso ao conhecimento produzido ao longo das ofertas. As peças já existem, mas estão separadas: o programa no SIGAA, o plano na turma virtual (fechado), a bibliografia no Pergamum e os materiais no AVA. O grupo propõe um repositório aberto, gratuito, colaborativo e permanente, organizado **por disciplina**. Uma ficha reuniria ementa, planos, bibliografias, histórico de ofertas e docentes e materiais autorizados de estudantes e professores. O objetivo é democratizar a consulta antes, durante e depois da matrícula e facilitar o reaproveitamento entre semestres e unidades.
 
 ## O que os dados mostram
 
 Em 11/12/2026, o grupo levantou 101 componentes curriculares: 64 sorteados em 16 departamentos e 37 de um percurso de Ciência da Computação. Só **43%** têm programa no portal público do SIGAA, e só **12%** exibem bibliografia. Na turma virtual, **16 de 17** planos de curso pertencem a componentes sem programa público, ou seja, o plano existe mas só o matriculado o vê. Nenhuma das 18 turmas anteriores a 2025.2 guarda plano. O AVA tem **428 ambientes** para 36 disciplinas, e nenhum aceita visitante. O módulo Plano de Ensino do Pergamum cobre **6%** dos componentes. Enquanto isso, o Studocu reúne **8.360** documentos da UFBA fora da universidade. Detalhes, limites e fontes estão no [diagnóstico](docs/diagnostico.md), e os dados em [docs/dados/levantamento.csv](docs/dados/levantamento.csv).
+
+O desenvolvimento open source e a curadoria comunitária voluntária dão autonomia ao acervo.
 
 ## Entrega acadêmica
 

@@ -4,6 +4,24 @@ O gargalo administrativo está na gestão do conhecimento entre ofertas. O progr
 
 Este diagnóstico se apoia em um levantamento feito em **11/12/2026** com **101 componentes curriculares**: 64 sorteados em 16 departamentos com turmas em 2026.2 e 37 do percurso de um estudante de Ciência da Computação, ofertados por 7 departamentos. O protocolo está na [metodologia](metodologia.md) e os dados, um componente por linha, estão em [`dados/levantamento.csv`](dados/levantamento.csv).
 
+As quatro dimensões do gargalo são a dependência de iniciativas individuais para disponibilizar materiais, as restrições ligadas à matrícula e às permissões das turmas, a fragmentação entre sistemas, grupos e arquivos pessoais e a descontinuidade das contribuições entre semestres.
+
+## Evidência exploratória de 06/12/2026
+
+### Resumos de Economia da Inovação
+
+Em 2026.2, o professor de ADME99 disponibilizou diversos materiais e um plano de curso. A consulta ao portal público registrou ausência de programa cadastrado. O programa é o registro do componente curricular, enquanto o plano de curso se refere a uma oferta da disciplina.
+
+Estudantes produziram resumos para a prova e compartilharam os materiais no grupo da turma. Segundo relato de um integrante, esse grupo é apagado e recriado a cada semestre. Os resumos podem, portanto, ficar indisponíveis para a próxima turma pelo canal original. O caso ilustra uma oportunidade de preservar a produção discente mesmo quando o professor disponibiliza materiais regularmente. É um relato pontual, sem medição de perda ou de demanda.
+
+| Disciplina | Situação |
+| --- | --- |
+| ADME99 Economia da Inovação | O portal público diz que ela "não possui um programa cadastrado". A ementa tem uma linha. Na turma virtual, as Referências Básicas estão vazias e há 3 artigos complementares, nenhum ligado à biblioteca. É oferecida pela EADM para os cursos de Sistemas de Informação, Ciência da Computação e Ciência e Tecnologia. |
+| MATA80 Laboratório de Programação II | Também sem programa cadastrado. |
+| MATA02 Cálculo A | Programa completo (2025.2), com 16 referências, todas cadastradas como "Outros" e sem vínculo visível com o acervo. |
+
+O levantamento de 11/12 ampliou esse recorte inicial.
+
 ## Resumo dos achados
 
 | # | Afirmação | Indicador | Resultado |

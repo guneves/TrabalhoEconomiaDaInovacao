@@ -8,6 +8,8 @@
 | Empatia e análise de causa | Ainda não realizada. O [plano de validação](validacao.md) traz o questionário para estudantes, o roteiro de conversas com docentes, biblioteca, NDE e monitores, e os 5 Porquês para examinar por que o programa não é cadastrado. |
 | Teste e piloto | Ainda não realizado. O protótipo já simula os sinais que o piloto mediria (pedidos de programa, utilidade da ficha, cobertura por departamento). As metas para continuar estão no [plano de validação](validacao.md). |
 
+O relato sobre os resumos de ADME99 complementa a consulta exploratória de três disciplinas em 06/12. O levantamento documental posterior ampliou a amostra. A demanda e a experiência de uso ainda precisam de validação com participantes.
+
 ## Protocolo do levantamento (11/12/2026)
 
 Todas as consultas foram somente de leitura. Não houve inscrição, envio ou alteração de dados em nenhum sistema.
