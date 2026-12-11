@@ -46,6 +46,25 @@ Manter mais um acervo exige tempo de revisão. Conteúdo desatualizado, duplica�
 
 Fluxo proposto: envio por pessoa com vínculo verificado, revisão de autorização e qualidade, decisão, publicação com crédito e revisão periódica. Em um piloto, o grupo poderia testar a revisão semestral com participantes voluntários. Horas complementares e registro em relatórios de monitoria, sugeridos no plano original, dependem de decisão das instâncias responsáveis. O prazo de sete dias do plano anterior era uma sugestão.
 
+## Ordem de implantação
+
+1. **Camada de dados obrigatórios.** Programa do SIGAA, plano de ensino aprovado pelo departamento (publicado com autorização do docente) e bibliografia do Pergamum com exemplares. Não depende de voluntários.
+2. **Sinais e cobertura.** Painel por departamento, pedidos de programa e de vínculo bibliográfico, e a pergunta "esta ficha ajudou?". Medem a demanda e tornam as lacunas visíveis.
+3. **Materiais voluntários.** Provas já aplicadas, listas e resumos, com termo de autorização, crédito, curadoria e retirada a pedido.
+
+Cada etapa só começa se a anterior atingir as metas do [plano de validação](validacao.md). O piloto sugerido usa de 6 a 10 disciplinas do IC e do IME: o IC tem a pior cobertura e o IME atende vários cursos.
+
+## Pontos fracos e respostas
+
+| Ponto fraco | Resposta da proposta |
+| --- | --- |
+| A demanda não foi medida | Hipóteses, questionário, conversas e metas definidas antes da coleta ([validação](validacao.md)). O protótipo já embute os sinais de demanda |
+| O problema varia entre departamentos | O painel de cobertura mostra a variação e permite começar onde a lacuna é maior |
+| Pode melhorar sozinho com o SIGAA | A obrigação legal existe desde 2015. O portal mostra só o programa atual, o plano é fechado por desenho e o Pergamum já tinha o módulo, que cobre 6%. A ficha preserva o histórico e torna visível o que falta |
+| Bastaria cobrar o preenchimento do SIGAA | A ficha consome o SIGAA, não concorre com ele. O painel e os pedidos são o mecanismo de cobrança que hoje não existe |
+| Repositórios voluntários ficam vazios | Os materiais voluntários são a última etapa. A base é feita de documentos obrigatórios |
+| Direito autoral e cola | Só se publica o que o autor autoriza, com crédito e retirada. Provas entram depois de aplicadas |
+
 ## Como acompanhar um piloto futuro
 
 | Medida proposta | Uso |

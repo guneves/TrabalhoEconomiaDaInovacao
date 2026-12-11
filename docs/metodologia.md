@@ -5,8 +5,8 @@
 | Pesquisa desk | Levantamento de 101 componentes em 11/12/2026, cruzando SIGAA, turmas virtuais, AVA, Pergamum, plataformas externas e normas. Os resultados estão no [diagnóstico](diagnostico.md). |
 | Definição | O grupo delimitou o problema como gestão do conhecimento entre ofertas. O levantamento mediu falta de publicidade (A1, A2), descontinuidade (A3, A4), desconexão com o acervo (A5) e circulação externa (A7). |
 | Ideação e prototipação | O grupo propôs uma ficha pública por disciplina e produziu um HTML navegável com contribuição e curadoria simuladas. |
-| Empatia e análise de causa | Ainda não realizada. Para validação futura: conversar com estudantes, docentes, bibliotecários e possíveis curadores; usar os 5 Porquês para examinar por que o programa não é cadastrado e a SWOT para discutir condições de adoção. |
-| Teste e piloto | Ainda não realizado. Observar se participantes encontram um plano antes da matrícula e entendem a autorização de envio. Em eventual piloto, avaliar consulta, contribuição e manutenção frente ao Moodle. |
+| Empatia e análise de causa | Ainda não realizada. O [plano de validação](validacao.md) traz o questionário para estudantes, o roteiro de conversas com docentes, biblioteca, NDE e monitores, e os 5 Porquês para examinar por que o programa não é cadastrado. |
+| Teste e piloto | Ainda não realizado. O protótipo já simula os sinais que o piloto mediria (pedidos de programa, utilidade da ficha, cobertura por departamento). As metas para continuar estão no [plano de validação](validacao.md). |
 
 ## Protocolo do levantamento (11/12/2026)
 
