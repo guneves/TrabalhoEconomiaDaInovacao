@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Disciplina Aberta — protótipo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calmo e útil, como um catálogo de biblioteca bem cuidado; protótipo honesto sobre o que é exemplo.
    IDEA: a ficha catalográfica de biblioteca — cada disciplina é uma ficha pautada, com carimbos de status.
@@ -73,7 +70,7 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
 .empty{padding:28px;text-align:center;color:var(--mute);background:var(--card);border-radius:8px}
 .tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--line);margin:24px 0 20px}
 .tabs button{background:transparent;color:var(--mute);border:0;border-bottom:3px solid transparent;border-radius:0;flex:none}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
 .panel{background:var(--card);border-radius:10px;padding:clamp(16px,3vw,28px)}
 .alert{border-left:4px solid var(--red);background:var(--red-bg);padding:12px 16px;border-radius:6px;margin-bottom:18px}
 .note{border-left:4px solid var(--blue);background:var(--blue-bg);padding:12px 16px;border-radius:6px;margin:12px 0}
@@ -101,6 +98,11 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
 .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{padding-bottom:0}.strip{position:static;margin-top:3rem}.review header{background:#234c44}
+.review .panel{border-left:4px solid #487567}details{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:650;padding:8px 0}form label{display:grid;gap:5px}.panel{overflow-wrap:anywhere}
+@media(max-width:700px){header{position:static}.pile{display:none}.hero{gap:0}nav a{padding:8px}.row{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -109,11 +111,12 @@ th{font-size:14px;color:var(--mute);font-weight:600}
   <nav id="nav">
     <a href="#inicio" data-r="inicio">Disciplinas</a>
     <a href="#contribuir" data-r="contribuir">Contribuir</a>
-    <a href="#coordenacao" data-r="coordenacao">Painel da coordenação</a>
+    <a href="#coordenacao" data-r="coordenacao">Acesso restrito</a>
     <a href="#sobre" data-r="sobre">Sobre</a>
   </nav>
 </div></header>
-<main id="app" class="wrap"><p class="band">Carregando o protótipo…</p></main>
+<div id="feedback" role="status" class="wrap"></div>
+<main tabindex="-1" id="app" class="wrap"><p class="band">Carregando o protótipo…</p></main>
 <div class="strip">Protótipo acadêmico — proposta de estudantes, não é um sistema oficial. Dados marcados como <span class="ex">exemplo</span> são ilustrativos.</div>
 <script>
 {
@@ -152,7 +155,7 @@ const DISC = [
    dicas:['Revise funções e trigonometria do ensino médio antes de começar.','Faça listas toda semana: o conteúdo é cumulativo.']},
   {id:'mata80', code:'MATA80', name:'Laboratório de Programação II', unit:'Instituto de Computação', unitFull:'Instituto de Computação', ch:45, prog:'ausente', sample:false,
    ementa:'', cursos:[['Ciência da Computação','obrigatória'],['Sistemas de Informação','obrigatória']], cursosSample:true,
-   basic:[], comp:[], bibNote:'Sem programa no SIGAA, não há bibliografia oficial publicada.',
+   basic:[], comp:[], bibNote:'O levantamento registrou ausência de programa no SIGAA. Nenhuma referência foi incluída nesta ficha.',
    doc:[['2026.2','Docente E'],['2026.1','Docente E']],
    provas:[{f:'Enunciado do projeto — 2026.1', sem:'2026.1', aut:'Docente E'}],
    mats:[{id:'m6', t:'Guia de configuração do ambiente', a:'Estudante 6', sem:'2026.2', l:18}],
@@ -174,28 +177,29 @@ const byId = id => DISC.find(d => d.id === id);
 const units = [...new Set(DISC.map(d => d.unit))].sort();
 const courses = [...new Set(DISC.flatMap(d => d.cursos.map(c => c[0])))].sort();
 
-const state = {q:'', unit:'', course:'', tab:'geral', liked:{}, msg:{}, sent:null, err:'', pre:'', purchase:false, copied:'',
-  queue:[
-    {id:'q1', d:'ADME99', tipo:'Resumo', a:'Estudante 8', st:'pendente'},
-    {id:'q2', d:'MATA02', tipo:'Prova antiga', a:'Estudante 9', st:'pendente'},
-    {id:'q3', d:'MATA80', tipo:'Dica', a:'Estudante 10', st:'pendente'},
-    {id:'q4', d:'ADME99', tipo:'Mapa mental', a:'Estudante 11', st:'pendente'}]};
-
+const state = {q:'', unit:'', course:'', tab:'geral', pre:'', moderator:false, sent:null};
+const records = [];
+function addRecord(d, title, category, author, semester, description, status='Publicado'){
+  records.push({id:records.length+1, d, title, category, author, semester, description, status});
+}
+for (const d of DISC){
+  for (const m of d.mats) addRecord(d.id,m.t,'Material de estudante',m.a,m.sem,
+    'Roteiro de estudo: escolha um conceito da ementa, explique com suas palavras e proponha um exemplo para discutir em aula.');
+  for (const p of d.provas) addRecord(d.id,p.f,'Material docente',p.aut,p.sem,
+    'Atividade ilustrativa: formule uma questão sobre um tópico do programa, indique o método escolhido e justifique sua resposta.');
+}
+addRecord('adme99','Guia de revisão','Resumo','Estudante A','2026.2','Compare uma inovação de produto e uma mudança de processo na universidade.','Pendente');
+const notify = text => { document.getElementById('feedback').textContent=text; };
 const progStamp = d => d.prog === 'ausente'
   ? '<span class="stamp red">Programa ausente no SIGAA</span>'
   : '<span class="stamp blue">Programa completo no SIGAA</span>';
-const stPill = b => b.st === 'disp' ? `<span class="pill blue">Consta no acervo · ${b.n} exemplares</span>`
-  : b.st === 'nao' ? '<span class="pill red">Não consta no acervo</span>'
-  : '<span class="pill">Sem vínculo com o acervo no SIGAA</span>';
-const msgHtml = k => state.msg[k] ? `<div class="msg" role="status">${esc(state.msg[k])}</div>` : '';
-
 function card(d){
   return `<a class="dc" href="#disciplina-${d.id}"><div class="fc">
     <div class="top"><span class="tw"><b>${d.code}</b> · ${d.ch}h</span>${d.sample ? EX : ''}</div>
     <h3>${esc(d.name)}</h3>
     <p class="meta">${esc(d.unitFull)}</p>
     <div class="badges">${d.prog === 'ausente' ? '<span class="pill red">Programa no SIGAA: ausente</span>' : '<span class="pill blue">Programa no SIGAA: completo</span>'}
-      <span class="pill">${d.mats.length} materiais</span><span class="pill">${d.provas.length} provas e listas</span></div>
+      <span class="pill">${records.filter(r=>r.d===d.id && r.status==="Publicado").length} materiais</span></div>
   </div></a>`;
 }
 
@@ -203,8 +207,8 @@ function viewHome(){
   const a = byId('adme99');
   return `<section class="band hero">
     <div>
-      <h1>Tudo sobre cada disciplina, numa ficha só</h1>
-      <p class="lead">Programa, bibliografia com a situação no acervo, quem já lecionou, provas antigas autorizadas e materiais de estudantes, reunidos e moderados por disciplina.</p>
+      <h1>Acervo de disciplinas</h1>
+      <p class="lead">Consulte planos e materiais de diferentes semestres, inclusive antes da matrícula. A consulta é pública e gratuita.</p>
       <div class="search"><input id="q" type="search" placeholder="Buscar por nome ou código, ex.: ADME99" value="${esc(state.q)}" aria-label="Buscar disciplina"></div>
     </div>
     <div class="pile" aria-hidden="true">
@@ -215,7 +219,7 @@ function viewHome(){
         <p class="tw">${a.unitFull}</p>
         <p class="tw">${a.ementa}</p>
         <p class="tw">Cursos: SI, CC, C&amp;T</p>
-        <span class="stamp red big-stamp">Programa ausente no SIGAA</span>
+        <span class="stamp red big-stamp">Acervo por semestre</span>
         <span class="hole"></span>
       </div>
     </div>
@@ -240,42 +244,25 @@ function renderResults(){
   r.innerHTML = list.length ? list.map(card).join('') : '<div class="empty">Nenhuma disciplina encontrada. Tente outro termo ou limpe os filtros.</div>';
 }
 
-const TABS = [['geral','Visão geral'],['bib','Bibliografia'],['doc','Docentes por semestre'],['provas','Provas e listas'],['mats','Materiais de alunos'],['dicas','Dicas']];
-function bibRows(list, d){
-  if (!list.length) return '<div class="empty">Nenhuma referência cadastrada no SIGAA. <button class="ghost" type="button" data-act="suggest-ref" data-k="ref-' + d.id + '">Sugerir referência</button>' + msgHtml('ref-' + d.id) + '</div>';
-  return list.map((b, i) => { const k = `buy-${d.id}-${i}-${b.t}`;
-    return `<div class="row"><div><b>${esc(b.t)}</b> <span class="meta">· ${b.tipo}</span> ${b.s ? EX : ''}</div><div>${stPill(b)}
-    ${b.st === 'nao' ? ` <button class="ghost" type="button" data-act="buy" data-k="${esc(k)}">Sugerir compra à biblioteca</button>` : ''}</div>${msgHtml(k)}</div>`; }).join('');
+const TABS = [['geral','Visão geral'],['bib','Bibliografia'],['doc','Ofertas e planos'],['acervo','Materiais']];
+function preview(r, moderation=false){
+  const actions = r.status==='Pendente' ? ['Publicar','Rejeitar'] : r.status==='Publicado' ? ['Retirar'] : [];
+  return `<details><summary>${esc(r.title)} · ${esc(r.semester)}</summary>
+    <p>${esc(r.category)} · ${esc(r.author)} · ${esc(byId(r.d).code)}</p>
+    <p><strong>Prévia demonstrativa</strong></p><p>${esc(r.description)}</p>
+    <p class="meta">Permissão de compartilhamento declarada na simulação.</p>
+    ${moderation ? actions.map(action=>`<button type="button" data-act="decision" data-id="${r.id}" data-value="${action}">${action}</button>`).join(' ') : ''}</details>`;
 }
 function tabBody(d){
-  switch (state.tab){
-    case 'geral': return `${d.prog === 'ausente' ? '<div class="alert"><b>O SIGAA informa que este componente não possui um programa cadastrado</b> (consulta em 06/12/2026). Esta página reúne o que existe em outras fontes.</div>' : ''}
-      <table><tbody>
-        <tr><th>Código</th><td class="tw">${d.code}</td></tr>
-        <tr><th>Unidade que oferece</th><td>${esc(d.unitFull)}</td></tr>
-        <tr><th>Carga horária</th><td>${d.ch} h</td></tr>
-        <tr><th>Programa no SIGAA</th><td>${d.prog === 'ausente' ? '<span class="pill red">Ausente</span>' : '<span class="pill blue">Completo</span>'}</td></tr>
-        <tr><th>Ementa</th><td>${d.ementa ? esc(d.ementa) : '<span class="meta">Não registrada neste protótipo; consulte o SIGAA.</span>'}</td></tr>
-      </tbody></table>
-      <h3 style="margin-top:22px">Cursos atendidos ${d.cursosSample ? EX : ''}</h3>
-      <div class="badges">${d.cursos.map(c => `<span class="pill">${esc(c[0])} · ${c[1]}</span>`).join('')}</div>
-      ${d.cursos.length > 1 ? '<div class="note">Disciplina compartilhada entre cursos: o que uma turma aprende fica registrado aqui para as próximas, de qualquer curso.</div>' : ''}`;
-    case 'bib': return `<div class="note">${esc(d.bibNote)}</div><h3>Referências básicas</h3>${bibRows(d.basic, d)}<h3 style="margin-top:22px">Referências complementares</h3>${bibRows(d.comp, d)}`;
-    case 'doc': return `<p class="meta">Quem lecionou em cada semestre, com link para o plano de curso daquela turma. ${EX}</p>
-      <table><thead><tr><th>Semestre</th><th>Docente</th><th>Plano de curso</th></tr></thead><tbody>
-      ${d.doc.map((r, i) => `<tr><td class="tw">${r[0]}</td><td>${r[1]}</td><td><button class="ghost" type="button" data-act="plan" data-k="plan-${d.id}-${i}">Ver plano</button>${msgHtml('plan-' + d.id + '-' + i)}</td></tr>`).join('')}</tbody></table>`;
-    case 'provas': return `<p class="meta">Só entram avaliações autorizadas pelo docente ou pelo departamento. ${EX}</p>
-      ${d.provas.length ? d.provas.map((p, i) => `<div class="row"><div><b>${esc(p.f)}</b><div class="meta">Semestre ${p.sem} · autorizado por ${esc(p.aut)}</div></div>
-      <button class="ghost" type="button" data-act="dl" data-k="dl-${d.id}-${i}">Baixar PDF</button>${msgHtml('dl-' + d.id + '-' + i)}</div>`).join('') : '<div class="empty">Nenhuma prova autorizada ainda.</div>'}`;
-    case 'mats': return `<p class="meta">Resumos, mapas mentais e listas resolvidas por estudantes, revisados pelos monitores. ${EX}</p>
-      ${d.mats.length ? d.mats.map(m => { const on = state.liked[m.id];
-        return `<div class="row"><div><b>${esc(m.t)}</b><div class="meta">${esc(m.a)} · ${m.sem} · revisado por monitoria</div></div>
-        <div class="badges" style="margin:0"><button type="button" class="${on ? '' : 'ghost'}" data-act="like" data-k="${m.id}" aria-pressed="${!!on}">Útil · ${m.l + (on ? 1 : 0)}</button>
-        <button type="button" class="danger" data-act="report" data-k="rep-${m.id}">Reportar erro</button></div>${msgHtml('rep-' + m.id)}</div>`; }).join('') : '<div class="empty">Ainda não há materiais.</div>'}
-      <p style="margin-top:18px"><a class="btn" href="#contribuir" data-pre="${d.id}">Contribuir com um material</a></p>`;
-    case 'dicas': return d.dicas.length ? `<ol>${d.dicas.map(t => `<li style="margin:8px 0">${esc(t)}</li>`).join('')}</ol><p class="meta">Dicas de estudantes e monitores. ${EX}</p>` : '<div class="empty">Ainda não há dicas.</div>';
+  if(state.tab==='bib') return `<h2>Bibliografia</h2><p>${esc(d.bibNote)}</p>${[...d.basic,...d.comp].map(b=>`<p>${esc(b.t)} · ${esc(b.tipo)}</p>`).join('')}`;
+  if(state.tab==='doc') return '<h2>Ofertas e planos</h2><p>Histórico e planos demonstrativos.</p>'+d.doc.map(([sem,teacher])=>
+    `<details><summary>${sem} · ${teacher} · Ver plano</summary><p>Plano ilustrativo de ${esc(d.name)}. A sequência prevê leitura da bibliografia, discussão em aula e atividade de revisão.</p></details>`).join('');
+  if(state.tab==='acervo'){
+    const items=records.filter(r=>r.d===d.id && r.status==='Publicado').sort((a,b)=>b.semester.localeCompare(a.semester));
+    return '<h2>Materiais por semestre</h2><p>Abra um item para consultar a prévia ilustrativa e a autoria.</p>'+ (items.map(r=>preview(r)).join('') || '<p>Nenhum material publicado.</p>')+
+      `<p><a class="btn" href="#contribuir" data-pre="${d.id}">Contribuir nesta disciplina</a></p>`;
   }
-  return '';
+  return `<h2>Ementa</h2><p>${esc(d.ementa || 'Ementa indisponível neste recorte.')}</p><p>${esc(d.unitFull)} · ${d.ch} horas</p><p>Cursos atendidos ${d.cursosSample||d.sample?EX:''}: ${d.cursos.map(c=>esc(c[0])).join(', ')}.</p><p class="meta">${d.sample?'Ficha fictícia.':'Situação do programa observada pelo grupo no SIGAA em 06/12/2026.'}</p>`;
 }
 function viewDisc(d){
   return `<section class="band">
@@ -284,77 +271,38 @@ function viewDisc(d){
       <div><p class="tw meta" style="margin:0">${d.code} · ${d.ch}h ${d.sample ? EX : ''}</p><h1>${esc(d.name)}</h1><p class="meta" style="margin:0">${esc(d.unitFull)}</p></div>
       ${progStamp(d)}
     </div>
-    <div class="tabs" role="tablist">${TABS.map(t => `<button type="button" role="tab" id="tab-${t[0]}" aria-selected="${state.tab === t[0]}" data-act="tab" data-k="${t[0]}">${t[1]}</button>`).join('')}</div>
-    <div class="panel" role="tabpanel">${tabBody(d)}</div>
+    <div class="tabs" aria-label="Seções da disciplina" role="group">${TABS.map(t => `<button type="button" id="tab-${t[0]}" aria-pressed="${state.tab === t[0]}" data-act="tab" data-k="${t[0]}">${t[1]}</button>`).join('')}</div>
+    <div class="panel">${tabBody(d)}</div>
   </section>`;
 }
 
 function viewContrib(){
-  if (state.sent) return `<section class="band"><div class="panel" style="max-width:640px">
-    <span class="stamp blue">Recebido</span><h2 style="margin-top:14px">Envio simulado — iria para a fila de moderação</h2>
-    <p>Protocolo <b class="tw">${state.sent.p}</b> · ${esc(state.sent.tipo)} para <b>${esc(state.sent.d)}</b>.</p>
-    <p class="meta">No sistema real, um monitor revisaria autoria, direito de compartilhamento e qualidade em até 7 dias, e o material seria publicado com o crédito do autor.</p>
-    <p><button type="button" data-act="again">Enviar outro</button> <a class="btn ghost" href="#coordenacao">Ver a fila no painel</a></p></div></section>`;
-  return `<section class="band"><h1>Contribuir</h1><p class="lead">Envie um resumo, uma lista resolvida ou uma prova antiga autorizada. Todo envio passa pela moderação antes de ser publicado.</p>
-  <form id="cf" class="panel" style="max-width:640px;display:grid;gap:16px" novalidate>
-    <div><label for="c-d">Disciplina</label><select id="c-d" required>${DISC.map(d => `<option value="${d.id}" ${d.id === state.pre ? 'selected' : ''}>${d.code} — ${esc(d.name)}</option>`).join('')}</select></div>
-    <div><label for="c-t">Tipo de material</label><select id="c-t"><option>Resumo</option><option>Mapa mental</option><option>Lista resolvida</option><option>Prova antiga (autorizada)</option><option>Dica</option></select></div>
-    <div><label for="c-f">Arquivo (PDF ou imagem)</label><input id="c-f" type="file" accept=".pdf,image/*"></div>
-    <div><label for="c-a">Seu nome, para o crédito</label><input id="c-a" type="text" autocomplete="off" placeholder="Como quer aparecer"></div>
-    <div><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input id="c-ok" type="checkbox" style="width:22px;min-height:22px;margin-top:2px">
-      <span>Declaro que sou autor(a) do material ou tenho autorização para compartilhá-lo.</span></label>
-      <div id="c-err" class="msg" style="color:var(--red)" role="alert"></div></div>
-    <div><button type="submit">Enviar para moderação</button></div>
-  </form></section>`;
+  if(state.sent) return `<section class="band panel"><h1>Contribuição recebida</h1><p>${esc(state.sent.title)} entrou na fila de análise. A publicação depende da decisão do moderador.</p><a href="#disciplina-${state.sent.d}">Voltar à disciplina</a> · <button data-act="again">Enviar outro material</button></section>`;
+  return `<section class="band"><h1>Contribuir com o acervo</h1><p>Simulação sem login. Use dados fictícios. A descrição será a prévia do documento na sessão.</p>
+    <form id="cf" class="panel" style="display:grid;gap:12px;max-width:700px">
+    <label>Disciplina<select name="discipline">${DISC.map(d=>`<option value="${d.id}" ${d.id===state.pre?'selected':''}>${d.code} · ${esc(d.name)}</option>`).join('')}</select></label>
+    <label>Título<input required name="title" maxlength="120"></label>
+    <label>Categoria<select name="category"><option>Resumo</option><option>Lista</option><option>Prova autorizada</option><option>Plano de ensino</option><option>Outro material</option></select></label>
+    <label>Semestre (ex. 2026.2)<input required name="semester" pattern="[0-9]{4}[.][12]" placeholder="2026.2"></label>
+    <label>Autoria ou origem<input required name="author" maxlength="120"></label>
+    <label>Descrição do material<textarea name="description" required maxlength="2000"></textarea></label>
+    <label style="display:flex;align-items:center"><input type="checkbox" required style="width:22px"> Declaro que tenho autorização para compartilhar este material demonstrativo.</label>
+    <button>Enviar para análise</button></form></section>`;
 }
-
 function viewCoord(){
-  const comp = DISC.filter(d => d.prog === 'completo').length;
-  const allRefs = DISC.flatMap(d => [...d.basic, ...d.comp].map(b => ({...b, d})));
-  const notIn = allRefs.filter(b => b.st === 'nao');
-  const noLink = allRefs.filter(b => b.st === 'semvinc').length;
-  const pend = state.queue.filter(q => q.st === 'pendente').length;
-  const sem = [['2025.1',14],['2025.2',22],['2026.1',31],['2026.2',38]], max = 40;
-  const noProg = DISC.filter(d => d.prog === 'ausente');
-  return `<section class="band"><h1>Painel da coordenação</h1><p class="lead">O que a coordenação acompanha para manter o repositório vivo e cobrar o preenchimento no SIGAA.</p>
-  <div class="kpis">
-    <div class="kpi"><span class="meta">Disciplinas com programa no SIGAA</span><b>${Math.round(comp / DISC.length * 100)}%</b><span class="meta">${comp} de ${DISC.length}</span></div>
-    <div class="kpi"><span class="meta">Livros da bibliografia fora do acervo</span><b>${notIn.length}</b><span class="meta">de ${allRefs.length} referências</span></div>
-    <div class="kpi"><span class="meta">Referências sem vínculo com o acervo</span><b>${noLink}</b><span class="meta">dado real da ADME99</span></div>
-    <div class="kpi"><span class="meta">Materiais aguardando moderação</span><b>${pend}</b><span class="meta">prazo: 7 dias</span></div>
-  </div>
-  <div class="cols">
-    <div class="panel"><h2>Fila de moderação</h2>${state.queue.map(q => `<div class="row"><div><b>${q.tipo}</b> · <span class="tw">${q.d}</span><div class="meta">${esc(q.a)} ${EX}</div></div>
-      ${q.st === 'pendente' ? `<div class="badges" style="margin:0"><button type="button" data-act="mod" data-k="${q.id}" data-v="aprovado">Aprovar</button><button type="button" class="danger" data-act="mod" data-k="${q.id}" data-v="rejeitado">Rejeitar</button></div>`
-      : `<span class="pill ${q.st === 'aprovado' ? 'blue' : 'red'}">${q.st === 'aprovado' ? 'Aprovado e publicado' : 'Rejeitado'}</span>`}</div>`).join('')}</div>
-    <div class="panel"><h2>Materiais publicados por semestre ${EX}</h2>${sem.map(s => `<div class="bar"><span class="tw">${s[0]}</span><span class="b" style="width:${s[1] / max * 100}%"></span><span class="n">${s[1]}</span></div>`).join('')}</div>
-  </div>
-  <div class="panel" style="margin-top:18px"><h2>Disciplinas sem programa no SIGAA</h2>
-    ${noProg.map(d => `<div class="row"><div><a href="#disciplina-${d.id}"><b class="tw">${d.code}</b> ${esc(d.name)}</a> ${d.sample ? EX : ''}<div class="meta">${esc(d.unitFull)}</div></div><span class="pill red">Cobrar programa do departamento</span></div>`).join('')}
-    <p style="margin-top:16px"><button type="button" data-act="purchase">Gerar lista de compra para a biblioteca</button></p>
-    ${state.purchase ? `<div class="note"><b>Lista de compra (simulada)</b> — livros citados em bibliografias que não constam no acervo:<ul>${notIn.map(b => `<li>${esc(b.t)} <span class="meta">(${b.d.code})</span></li>`).join('')}</ul>
-      <button type="button" class="ghost" data-act="copy">Copiar lista</button> <span class="ok" role="status">${esc(state.copied)}</span></div>` : ''}
-  </div></section>`;
+  if(!state.moderator) return '<section class="band"><h1>Acesso do moderador</h1><div class="panel"><h2>Login demonstrativo</h2><p>Entre com o perfil fictício de curadoria. Esta simulação dispensa credenciais.</p><button data-act="login">Entrar como moderador</button></div></section>';
+  return `<section class="band"><h1>Curadoria do acervo</h1><p>Perfil demonstrativo · decisões válidas nesta sessão.</p><button data-act="logout">Sair da moderação</button>
+    ${['Pendente','Publicado','Rejeitado','Retirado'].map((status,i)=>{
+      const items=records.filter(r=>r.status===status).slice().reverse();
+      return `<section class="panel"><h2>${['Fila de análise','Publicados','Rejeitados','Retirados'][i]}</h2>${items.map(r=>preview(r,true)).join('')||'<p>Nenhum item.</p>'}</section>`;
+    }).join('')}</section>`;
 }
-
 function viewAbout(){
-  const steps = [['Envio','Estudante, monitor ou docente envia o material pelo formulário.'],['Moderação','Monitores conferem autoria, direito de compartilhar e qualidade.'],['Publicação','O material entra na ficha da disciplina, com crédito ao autor.'],['Revisão','A cada semestre, a coordenação retira o que ficou desatualizado.']];
-  return `<section class="band"><h1>Sobre o Disciplina Aberta</h1>
-  <p class="lead">O que se sabe sobre cada disciplina está espalhado entre o SIGAA, a biblioteca, os professores e os grupos de estudantes. No SIGAA, disciplinas como Economia da Inovação (ADME99) e Laboratório de Programação II (MATA80) aparecem sem programa cadastrado, e a bibliografia não se liga ao acervo. A cada troca de professor ou de turma, esse conhecimento se perde e é produzido de novo.</p>
-  <h2 style="margin-top:28px">Como funciona</h2>
-  <div class="flow">${steps.map((s, i) => `<div class="fc"><div class="top"><b>${i + 1}</b><span class="tw">${s[0]}</span></div><p style="line-height:1.5;margin-top:10px">${s[1]}</p></div>`).join('')}</div>
-  <h2 style="margin-top:28px">Quem mantém</h2>
-  <div class="panel"><table class="stack"><thead><tr><th>Papel</th><th>Quem</th><th>Responsabilidade</th></tr></thead><tbody>
-    <tr><td>Dono</td><td>Coordenação de curso</td><td>Manter ficha, histórico de docentes e planos atualizados; cobrar o programa no SIGAA.</td></tr>
-    <tr><td>Moderação</td><td>Monitores (Programa de Monitoria) e diretório acadêmico</td><td>Revisar envios em até 7 dias.</td></tr>
-    <tr><td>Apoio</td><td>Biblioteca</td><td>Cruzar bibliografias com o acervo e usar a lista de compra.</td></tr>
-    <tr><td>Contribuição</td><td>Professores e estudantes</td><td>Enviar planos, provas autorizadas e materiais.</td></tr>
-  </tbody></table></div>
-  <p class="meta" style="margin-top:18px">Protótipo do trabalho de Economia da Inovação. Dados de ADME99, MATA02 e MATA80 consultados no SIGAA em 06/12/2026; o restante está marcado como exemplo. Nenhuma função envia ou grava dados.</p></section>`;
+  return '<section class="band"><h1>Sobre o Disciplina Aberta</h1><div class="panel"><p>Proposta estudantil do Grupo 2 de Economia da Inovação da UFBA. A ficha reúne várias ofertas para consulta pública antes, durante e depois da matrícula.</p><p>A coordenação poderia apoiar a curadoria mediante acordo. A participação de estudantes e docentes pode ser avaliada em um piloto. Nesta demonstração os documentos e decisões são fictícios.</p></div></section>';
 }
-
 const app = document.getElementById('app');
 function render(){
+  document.body.classList.toggle('review',location.hash==='#coordenacao');
   const h = (location.hash || '#inicio').slice(1);
   let r = h;
   if (h.startsWith('disciplina-')){
@@ -372,7 +320,7 @@ function render(){
 let lastHash = location.hash;
 window.addEventListener('hashchange', () => {
   if (location.hash !== lastHash && location.hash.startsWith('#disciplina-')) state.tab = 'geral';
-  lastHash = location.hash; state.msg = {}; state.err = ''; render(); window.scrollTo(0, 0);
+  lastHash = location.hash; state.sent=null; notify(''); render(); app.focus(); window.scrollTo(0, 0);
 });
 
 app.addEventListener('input', e => {
@@ -385,36 +333,32 @@ app.addEventListener('change', e => {
 app.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id !== 'cf') return;
-  if (!document.getElementById('c-ok').checked){ document.getElementById('c-err').textContent = 'Marque a declaração de direito de compartilhar para enviar.'; return; }
-  const d = byId(document.getElementById('c-d').value);
-  state.sent = {d: d.code + ' — ' + d.name, tipo: document.getElementById('c-t').value, p: 'DA-2026-' + String(40 + state.queue.length).padStart(4, '0')};
-  state.queue.push({id: 'q' + (state.queue.length + 1), d: d.code, tipo: state.sent.tipo, a: document.getElementById('c-a').value || 'Anônimo', st: 'pendente'});
-  state.err = ''; render();
+  const fields=new FormData(e.target);
+  const value=name=>String(fields.get(name)).trim();
+  if(['title','author','description'].some(name=>!value(name))){ notify('Preencha título, autoria e descrição.'); return; }
+  addRecord(value('discipline'),value('title'),value('category'),value('author'),value('semester'),value('description'),'Pendente');
+  state.sent=records.at(-1); render(); app.focus();
 });
-app.addEventListener('click', e => {
-  const pre = e.target.closest('[data-pre]');
-  if (pre) state.pre = pre.dataset.pre;
-  const b = e.target.closest('[data-act]');
-  if (!b) return;
-  const k = b.dataset.k, act = b.dataset.act;
-  if (act === 'tab'){ state.tab = k; state.msg = {}; render(); document.getElementById('tab-' + k)?.focus(); return; }
-  if (act === 'clear'){ state.q = ''; state.unit = ''; state.course = ''; render(); return; }
-  if (act === 'like'){ state.liked[k] = !state.liked[k]; }
-  if (act === 'report') state.msg[k] = 'Obrigado. O aviso iria para os monitores moderadores (simulação).';
-  if (act === 'buy') state.msg[k] = 'Sugestão de compra simulada: iria para a biblioteca.';
-  if (act === 'suggest-ref') state.msg[k] = 'Sugestão simulada: iria para a coordenação revisar.';
-  if (act === 'dl') state.msg[k] = 'Download simulado: nenhum arquivo existe neste protótipo.';
-  if (act === 'plan') state.msg[k] = 'Abriria o plano de curso desta turma (simulação).';
-  if (act === 'again'){ state.sent = null; }
-  if (act === 'mod'){ const q = state.queue.find(x => x.id === k); if (q) q.st = b.dataset.v; }
-  if (act === 'purchase'){ state.purchase = true; state.copied = ''; }
-  if (act === 'copy'){
-    const txt = [...app.querySelectorAll('.note li')].map(li => li.textContent).join('\n');
-    const fail = () => { state.copied = 'Não foi possível copiar aqui.'; render(); };
-    try { navigator.clipboard.writeText(txt).then(() => { state.copied = 'Lista copiada.'; render(); }, fail); } catch (err) { fail(); }
-    return;
+app.addEventListener('click', e=>{
+  const link=e.target.closest('[data-pre]');
+  if(link) state.pre=link.dataset.pre;
+  const b=e.target.closest('[data-act]');
+  if(!b) return;
+  const act=b.dataset.act;
+  if(act==='tab') state.tab=b.dataset.k;
+  if(act==='clear'){state.q='';state.unit='';state.course='';}
+  if(act==='again') state.sent=null;
+  if(act==='login') state.moderator=true;
+  if(act==='logout'){state.moderator=false;location.hash='inicio';}
+  if(act==='decision' && state.moderator){
+    const item=records.find(r=>r.id===Number(b.dataset.id));
+    const next={Publicar:'Publicado',Rejeitar:'Rejeitado',Retirar:'Retirado'}[b.dataset.value];
+    if(item && (item.status==='Pendente' && ['Publicado','Rejeitado'].includes(next) || item.status==='Publicado' && next==='Retirado')){
+      item.status=next; notify(item.title+' · '+next);
+    }
   }
   render();
+  if(act==='tab') document.getElementById('tab-'+state.tab).focus(); else app.focus();
 });
 
 render();
