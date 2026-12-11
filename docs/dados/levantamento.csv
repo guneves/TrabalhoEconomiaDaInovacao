@@ -1,0 +1,102 @@
+codigo,amostra,unidade_ofertante,ofertada_fora_do_IC,sigaa_programa_publico,sigaa_n_referencias,sigaa_programa_ano_periodo,sigaa_referencias_ligadas_ao_acervo,pergamum_disciplina_cadastrada,pergamum_plano_ensino_titulos,pergamum_exemplares_total,pergamum_titulos_ate_2_exemplares,turma_virtual_periodo,turma_virtual_plano_de_curso,turma_virtual_topicos_de_aula,ava_ambientes,ava_padroes_de_nome,ava_ambientes_sem_semestre_no_nome,github_repos_codigo_e_ufba
+MATA02,conveniencia_CC,Matemática/IME,sim,sim,16,2025.2,0,sim,32,1217,9,antes de 2025.2,nao,nao,56,3,21,1
+MATF34,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,nao,0,0,0,2025.2 em diante,sim,sim,3,2,1,2
+FISA75.0,conveniencia_CC,Física/IF,sim,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,11,4,4,2
+MATA88,conveniencia_CC,Computação Interdisciplinar/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,4,3,2,11
+MATA64,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,10,2,5,14
+ADME99,conveniencia_CC,Administração/EADM,sim,nao,,,,nao,0,0,0,2025.2 em diante,sim,sim,4,3,1,2
+MATA80,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,3,2,1,0
+MATA60,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,8,4,3,33
+MATA61,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,5,3,2,33
+MATA62,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,nao,nao,9,3,3,48
+MATA54,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,6,4,2,12
+FCHC45,conveniencia_CC,Sociologia/FFCH,sim,sim,1,2025.2,0,sim,0,0,0,2025.2 em diante,sim,sim,7,3,3,1
+MATA53,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,2,1,0,28
+MATA52,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,6,3,2,8
+MATA65,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,3,2,1,13
+MATA56,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,nao,0,0,0,2025.2 em diante,sim,sim,4,2,0,8
+MATA59,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,nao,nao,4,2,1,12
+MATA58,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,6,2,2,18
+MATA51,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,9,3,6,2
+MATA50,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,antes de 2025.2,nao,nao,5,3,2,4
+MATA47,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,antes de 2025.2,nao,nao,4,2,1,1
+MAT236,conveniencia_CC,Estatística/IME,sim,sim,16,2025.2,0,sim,0,0,0,antes de 2025.2,nao,nao,30,4,18,2
+MATA49,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,antes de 2025.2,nao,nao,9,3,6,10
+MATA55,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,antes de 2025.2,nao,nao,14,3,7,29
+MATA48,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,11,125,5,antes de 2025.2,nao,nao,4,2,1,6
+MATA95,conveniencia_CC,Matemática/IME,sim,nao,,,,sim,0,0,0,antes de 2025.2,nao,nao,4,3,3,1
+MATA68,conveniencia_CC,Computação Interdisciplinar/IC,nao,nao,,,,sim,0,0,0,antes de 2025.2,nao,nao,10,3,4,4
+MATA40,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,17,159,7,antes de 2025.2,nao,nao,8,3,4,19
+MATA57,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,antes de 2025.2,nao,nao,7,3,5,14
+MATA97,conveniencia_CC,Matemática/IME,sim,nao,,,,sim,0,0,0,antes de 2025.2,nao,nao,7,3,3,1
+MATA07,conveniencia_CC,Matemática/IME,sim,sim,11,2025.2,0,sim,16,442,2,antes de 2025.2,nao,nao,51,3,23,4
+MATA01,conveniencia_CC,Matemática/IME,sim,sim,14,2025.2,0,sim,41,516,8,antes de 2025.2,nao,nao,72,3,24,2
+MATA37,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,4,52,2,antes de 2025.2,nao,nao,23,3,9,17
+MATA42,conveniencia_CC,Matemática/IME,sim,sim,12,2025.2,0,sim,0,0,0,antes de 2025.2,nao,nao,8,2,3,2
+MATA38,conveniencia_CC,Ciência da Computação/IC,nao,nao,,,,sim,0,0,0,antes de 2025.2,nao,nao,5,2,2,3
+MATA39,conveniencia_CC,Computação Interdisciplinar/IC,nao,nao,,,,sim,0,0,0,antes de 2025.2,nao,nao,7,1,3,2
+FISA75.1,conveniencia_CC,Física/IF,sim,nao,,,,sim,0,0,0,2025.2 em diante,sim,sim,11,4,4,2
+DANC15,aleatoria_2026.2,Dança/EDAN,,nao,,,,nao,0,0,0,,,,,,,
+DANB11,aleatoria_2026.2,Dança/EDAN,,nao,,,,nao,0,0,0,,,,,,,
+DANB57,aleatoria_2026.2,Dança/EDAN,,nao,,,,nao,0,0,0,,,,,,,
+DANB70,aleatoria_2026.2,Dança/EDAN,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+GMED0019,aleatoria_2026.2,Saúde da Família e Terapia Ocupacional/FMB,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+MEDD46,aleatoria_2026.2,Saúde da Família e Terapia Ocupacional/FMB,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+MEDD40,aleatoria_2026.2,Saúde da Família e Terapia Ocupacional/FMB,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+MEDD85,aleatoria_2026.2,Saúde da Família e Terapia Ocupacional/FMB,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+MEVA89,aleatoria_2026.2,Zootecnia/EMEVZ,,nao,,,,nao,0,0,0,,,,,,,
+MEVA80,aleatoria_2026.2,Zootecnia/EMEVZ,,sim,1,2025.2,0,nao,0,0,0,,,,,,,
+MEVA86,aleatoria_2026.2,Zootecnia/EMEVZ,,sim,1,2025.2,0,nao,0,0,0,,,,,,,
+MEVA71,aleatoria_2026.2,Zootecnia/EMEVZ,,sim,1,2025.2,0,nao,0,0,0,,,,,,,
+QUIC15,aleatoria_2026.2,Química Orgânica/IQUI,,nao,,,,nao,0,0,0,,,,,,,
+QUIA57,aleatoria_2026.2,Química Orgânica/IQUI,,nao,,,,nao,0,0,0,,,,,,,
+QUIA17,aleatoria_2026.2,Química Orgânica/IQUI,,nao,,,,nao,0,0,0,,,,,,,
+QUI138,aleatoria_2026.2,Química Orgânica/IQUI,,nao,,,,nao,0,0,0,,,,,,,
+ICSB21,aleatoria_2026.2,Fonoaudiologia/IMRS,,sim,0,2026.2,0,nao,0,0,0,,,,,,,
+ICSB53,aleatoria_2026.2,Fonoaudiologia/IMRS,,sim,0,2026.2,0,nao,0,0,0,,,,,,,
+ICSB51.1,aleatoria_2026.2,Fonoaudiologia/IMRS,,sim,0,2026.2,0,nao,0,0,0,,,,,,,
+ICS085.0,aleatoria_2026.2,Fonoaudiologia/IMRS,,sim,3,2026.2,0,nao,0,0,0,,,,,,,
+GMUS0057,aleatoria_2026.2,Música/MUS,,nao,,,,nao,0,0,0,,,,,,,
+MUSB15,aleatoria_2026.2,Música/MUS,,sim,0,2026.2,0,nao,0,0,0,,,,,,,
+GMUS0054,aleatoria_2026.2,Música/MUS,,nao,,,,nao,0,0,0,,,,,,,
+MUSB85,aleatoria_2026.2,Música/MUS,,sim,2,2025.2,0,nao,0,0,0,,,,,,,
+MEVA68,aleatoria_2026.2,Med. Vet. Preventiva e Produção Animal/EMEVZ,,nao,,,,nao,0,0,0,,,,,,,
+MEV137,aleatoria_2026.2,Med. Vet. Preventiva e Produção Animal/EMEVZ,,nao,,,,nao,0,0,0,,,,,,,
+MEV149.1,aleatoria_2026.2,Med. Vet. Preventiva e Produção Animal/EMEVZ,,nao,,,,nao,0,0,0,,,,,,,
+MEV157.1,aleatoria_2026.2,Med. Vet. Preventiva e Produção Animal/EMEVZ,,nao,,,,nao,0,0,0,,,,,,,
+GFAR0004,aleatoria_2026.2,Análises Bromatológicas/FFAR,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+FARA81.1,aleatoria_2026.2,Análises Bromatológicas/FFAR,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+FAR136.0,aleatoria_2026.2,Análises Bromatológicas/FFAR,,sim,0,2025.2,0,sim,0,0,0,,,,,,,
+FAR174,aleatoria_2026.2,Análises Bromatológicas/FFAR,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+ECOB87,aleatoria_2026.2,Economia/FCE,,sim,0,2025.1,0,nao,0,0,0,,,,,,,
+GECO0004,aleatoria_2026.2,Economia/FCE,,sim,0,2026.1,0,nao,0,0,0,,,,,,,
+ECOB71,aleatoria_2026.2,Economia/FCE,,sim,0,2025.1,0,nao,0,0,0,,,,,,,
+ECOB40,aleatoria_2026.2,Economia/FCE,,sim,0,2025.1,0,nao,0,0,0,,,,,,,
+FISD34,aleatoria_2026.2,Física Geral/IFIS,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+FIS135,aleatoria_2026.2,Física Geral/IFIS,,nao,,,,nao,0,0,0,,,,,,,
+FIS136,aleatoria_2026.2,Física Geral/IFIS,,nao,,,,nao,0,0,0,,,,,,,
+GFIS0003,aleatoria_2026.2,Física Geral/IFIS,,nao,,,,nao,0,0,0,,,,,,,
+FCHD91,aleatoria_2026.2,História/FFCH,,sim,0,2025.1,0,nao,0,0,0,,,,,,,
+FCH441,aleatoria_2026.2,História/FFCH,,sim,0,2025.1,0,nao,0,0,0,,,,,,,
+FCH015,aleatoria_2026.2,História/FFCH,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+FCH176.1,aleatoria_2026.2,História/FFCH,,nao,,,,nao,0,0,0,,,,,,,
+GICI0023,aleatoria_2026.2,Documentação e Informação/ICI,,nao,,,,nao,0,0,0,,,,,,,
+GICI0016,aleatoria_2026.2,Documentação e Informação/ICI,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+ICIA13,aleatoria_2026.2,Documentação e Informação/ICI,,nao,,,,sim,0,0,0,,,,,,,
+ICIB17,aleatoria_2026.2,Documentação e Informação/ICI,,nao,,,,nao,0,0,0,,,,,,,
+TEAA19,aleatoria_2026.2,Técnicas do Espetáculo/ETE,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+TEAB45,aleatoria_2026.2,Técnicas do Espetáculo/ETE,,nao,,,,nao,0,0,0,,,,,,,
+TEAA24,aleatoria_2026.2,Técnicas do Espetáculo/ETE,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+TEAA93,aleatoria_2026.2,Técnicas do Espetáculo/ETE,,nao,,,,nao,0,0,0,,,,,,,
+FAR110.0,aleatoria_2026.2,Análises Clínicas e Toxicológicas/FFAR,,nao,,,,nao,0,0,0,,,,,,,
+FAR113.0,aleatoria_2026.2,Análises Clínicas e Toxicológicas/FFAR,,nao,,,,nao,0,0,0,,,,,,,
+FAR110.1,aleatoria_2026.2,Análises Clínicas e Toxicológicas/FFAR,,nao,,,,nao,0,0,0,,,,,,,
+FAR112.1,aleatoria_2026.2,Análises Clínicas e Toxicológicas/FFAR,,nao,,,,nao,0,0,0,,,,,,,
+ICSA98.0,aleatoria_2026.2,Biointeração/ICS,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+ICS046.0,aleatoria_2026.2,Biointeração/ICS,,sim,0,2025.2,0,sim,0,0,0,,,,,,,
+ICSA97.0,aleatoria_2026.2,Biointeração/ICS,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+ICSB23.0,aleatoria_2026.2,Biointeração/ICS,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+GFOF0005.1,aleatoria_2026.2,Odontologia Social e Pediátrica/ODON,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+GFOF0006.1,aleatoria_2026.2,Odontologia Social e Pediátrica/ODON,,sim,15,2026.2,0,nao,0,0,0,,,,,,,
+GFOF0007.0,aleatoria_2026.2,Odontologia Social e Pediátrica/ODON,,sim,0,2025.2,0,nao,0,0,0,,,,,,,
+GFOF0008.1,aleatoria_2026.2,Odontologia Social e Pediátrica/ODON,,sim,0,2025.2,0,nao,0,0,0,,,,,,,

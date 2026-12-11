@@ -10,6 +10,16 @@
 
 As indicações de slides seguem a conferência textual informada pelo grupo. Os PPTX não estão no repositório.
 
+## Evidência empírica de apoio
+
+| Referência | Achado e uso |
+| --- | --- |
+| Bar, Kadiyali e Zussman (2009), *Journal of Economic Perspectives*, 23(3), 93–108. DOI: [10.1257/jep.23.3.93](https://doi.org/10.1257/jep.23.3.93) | Quando Cornell publicou online a mediana de notas por disciplina, as matrículas mudaram. Informação prévia sobre a disciplina altera a escolha, o que dá efeito real à assimetria (Akerlof). Também é um alerta: a ficha deve destacar programa e conteúdo, e não só notas |
+| Collier e Morgan (2008), *Higher Education*, 55(4), 425–446. DOI: [10.1007/s10734-007-9065-5](https://doi.org/10.1007/s10734-007-9065-5) | Estudantes de primeira geração entendem pior as expectativas implícitas dos docentes. Tornar o plano explícito reduz a dependência de contatos |
+| Dunlosky et al. (2013), *Psychological Science in the Public Interest*, 14(1), 4–58. DOI: [10.1177/1529100612453266](https://doi.org/10.1177/1529100612453266) | A prática de testagem está entre as técnicas de estudo de maior utilidade. Provas antigas autorizadas são insumo dessa prática |
+| Davis e Connolly (2007), *D-Lib Magazine*, 13(3/4). DOI: [10.1045/march2007-davis](https://doi.org/10.1045/march2007-davis) | O repositório institucional de Cornell ficou quase vazio, e só cresceu onde o depósito era obrigatório. Por isso a ficha parte de documentos já obrigatórios (programa e plano) |
+| Hess e Ostrom (2007), *Understanding knowledge as a commons*, MIT Press. DOI: [10.7551/mitpress/6980.001.0001](https://doi.org/10.7551/mitpress/6980.001.0001) | Em bens comuns de conhecimento, o problema central é a subprovisão de contribuições e a governança, não o uso excessivo |
+
 ## Referências complementares
 
 | Referência registrada no plano original | Aplicação e limite |

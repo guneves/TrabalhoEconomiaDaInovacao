@@ -35,6 +35,17 @@ Consultar oferece benefícios imediatos, como preparar-se para a matrícula, loc
 
 Começar com um acervo inicial autorizado em algumas disciplinas do Instituto de Computação. Divulgar nos grupos existentes, convidar estudantes e monitores, medir uso e esforço de manutenção e expandir conforme a adesão. O piloto pode começar com trabalho voluntário e recursos próprios.
 
+## Integração com o que já existe
+
+O levantamento mostrou que as peças existem, mas estão separadas. A ficha as reúne sem criar obrigação nova:
+
+| Peça | Onde está hoje | Na ficha |
+| --- | --- | --- |
+| Programa (ementa, objetivos, conteúdo, bibliografia) | SIGAA, portal público, em 43% dos componentes | Exibido quando existe. Quando falta, a ficha mostra o aviso "programa não cadastrado", o que torna a lacuna visível ao departamento |
+| Plano de ensino da turma | Turma virtual do SIGAA, só para matriculados; existe em 89% das turmas recentes | Publicado com autorização do docente e guardado por semestre |
+| Bibliografia ligada ao acervo | Pergamum, módulo Plano de Ensino, em 6% dos componentes | Reaproveitada com o número de exemplares; uma bibliografia sem vínculo gera um pedido à biblioteca |
+| Provas, listas e resumos | Ambientes do AVA por turma, drives, Studocu (8.360 documentos da UFBA) e Docsity (2.481) | Somente com autorização do autor, crédito e curadoria |
+
 ## Governança e moderação
 
 A consulta permaneceria pública. Estudantes e docentes com vínculo acadêmico verificado poderiam contribuir. Membros autorizados da comunidade fariam a curadoria voluntária. A verificação de vínculo pode reduzir abusos. O trabalho de curadoria deve ser proporcional ao risco e priorizar duplicidade, pertinência, autorização de compartilhamento e conteúdo manifestamente inadequado, inclusive exposição de dados pessoais. Resumos distintos sobre o mesmo tema podem coexistir. Uma revisão acadêmica aprofundada de cada resumo seria dispensável.
@@ -58,6 +69,25 @@ A versão futura deve oferecer um canal visível com uma chamada como “Encontr
 O projeto pode começar com serviços gratuitos de hospedagem, banco e armazenamento, respeitando condições e limites. Os possíveis custos futuros incluem hospedagem, banco de dados, armazenamento, tráfego e downloads, backups e manutenção técnica. Apoio da UFBA poderia ser negociado após a demonstração de utilidade.
 
 A consulta permanece gratuita. Doações voluntárias podem ser consideradas na futura versão pessoal, fora da entrega acadêmica. A escolha de fornecedores e arquitetura e a estimativa de preços ficam para uma etapa posterior.
+
+## Ordem de implantação
+
+1. **Camada de dados obrigatórios.** Programa do SIGAA, plano de ensino aprovado pelo departamento (publicado com autorização do docente) e bibliografia do Pergamum com exemplares. Não depende de voluntários.
+2. **Sinais e cobertura.** Painel por departamento, pedidos de programa e de vínculo bibliográfico, e a pergunta "esta ficha ajudou?". Medem a demanda e tornam as lacunas visíveis.
+3. **Materiais voluntários.** Provas já aplicadas, listas e resumos, com termo de autorização, crédito, curadoria e retirada a pedido.
+
+Cada etapa só começa se a anterior atingir as metas do [plano de validação](validacao.md). O piloto sugerido usa de 6 a 10 disciplinas do IC e do IME: o IC tem a pior cobertura e o IME atende vários cursos.
+
+## Pontos fracos e respostas
+
+| Ponto fraco | Resposta da proposta |
+| --- | --- |
+| A demanda não foi medida | Hipóteses, questionário, conversas e metas definidas antes da coleta ([validação](validacao.md)). O protótipo já embute os sinais de demanda |
+| O problema varia entre departamentos | O painel de cobertura mostra a variação e permite começar onde a lacuna é maior |
+| Pode melhorar sozinho com o SIGAA | A obrigação legal existe desde 2015. O portal mostra só o programa atual, o plano é fechado por desenho e o Pergamum já tinha o módulo, que cobre 6%. A ficha preserva o histórico e torna visível o que falta |
+| Bastaria cobrar o preenchimento do SIGAA | A ficha consome o SIGAA, não concorre com ele. O painel e os pedidos são o mecanismo de cobrança que hoje não existe |
+| Repositórios voluntários ficam vazios | Os materiais voluntários são a última etapa. A base é feita de documentos obrigatórios |
+| Direito autoral e cola | Só se publica o que o autor autoriza, com crédito e retirada. Provas entram depois de aplicadas |
 
 ## Como acompanhar um piloto futuro
 
