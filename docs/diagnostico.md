@@ -2,7 +2,17 @@
 
 O gargalo administrativo está na gestão do conhecimento entre ofertas. Planos, bibliografias e materiais produzidos em aula podem ficar dispersos ou perder visibilidade quando mudam a turma e o docente. ADME99 ilustra como uma disciplina oferecida por uma unidade pode atender estudantes de vários cursos.
 
+As quatro dimensões do gargalo são a dependência de iniciativas individuais para disponibilizar materiais, as restrições ligadas à matrícula e às permissões das turmas, a fragmentação entre sistemas, grupos e arquivos pessoais e a descontinuidade das contribuições entre semestres.
+
 ## Evidências disponíveis
+
+### Resumos de Economia da Inovação
+
+Em 2026.2, o professor de ADME99 disponibilizou diversos materiais e um plano de curso. A consulta ao portal público registrou ausência de programa cadastrado. O programa é o registro do componente curricular, enquanto o plano de curso se refere a uma oferta da disciplina.
+
+Estudantes produziram resumos para a prova e compartilharam os materiais no grupo da turma. Segundo relato de um integrante, esse grupo é apagado e recriado a cada semestre. Os resumos podem, portanto, ficar indisponíveis para a próxima turma pelo canal original. O caso ilustra uma oportunidade de preservar a produção discente mesmo quando o professor disponibiliza materiais regularmente. É um relato pontual, sem medição de perda ou de demanda.
+
+### Levantamento exploratório no SIGAA
 
 Consulta registrada pelo grupo em 06/12/2026.
 
