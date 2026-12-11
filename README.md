@@ -12,6 +12,10 @@ Onde encontrar materiais de uma disciplina antes da matrícula ou depois do seme
 
 O gargalo administrativo envolve organizar, preservar e dar acesso ao conhecimento produzido ao longo das ofertas. O grupo propõe um repositório aberto, gratuito, colaborativo e permanente, organizado **por disciplina**. Uma ficha reuniria ementa, planos, bibliografias, histórico de ofertas e docentes e materiais autorizados de estudantes e professores. O objetivo é democratizar a consulta antes, durante e depois da matrícula e facilitar o reaproveitamento entre semestres e unidades.
 
+## O que os dados mostram
+
+Em 11/12/2026, o grupo levantou 101 componentes curriculares: 64 sorteados em 16 departamentos e 37 de um percurso de Ciência da Computação. Só **43%** têm programa no portal público do SIGAA, e só **12%** exibem bibliografia. Na turma virtual, **16 de 17** planos de curso pertencem a componentes sem programa público, ou seja, o plano existe mas só o matriculado o vê. Nenhuma das 18 turmas anteriores a 2025.2 guarda plano. O AVA tem **428 ambientes** para 36 disciplinas, e nenhum aceita visitante. O módulo Plano de Ensino do Pergamum cobre **6%** dos componentes. Enquanto isso, o Studocu reúne **8.360** documentos da UFBA fora da universidade. Detalhes, limites e fontes estão no [diagnóstico](docs/diagnostico.md), e os dados em [docs/dados/levantamento.csv](docs/dados/levantamento.csv).
+
 ## Entrega acadêmica
 
 Em 09/12/2026, o professor confirmou por e-mail que um protótipo navegável atende ao trabalho de mapeamento de gargalos e soluções. A apresentação deve explicar o valor agregado frente ao Moodle e discutir por que a comunidade aderiria a uma ferramenta adicional.
@@ -30,9 +34,9 @@ Na entrega acadêmica, a contribuição pública dispensa login. O envio fica pe
 
 ## Documentação
 
-- [Diagnóstico](docs/diagnostico.md) — observações no SIGAA, alternativas e limites da evidência.
+- [Diagnóstico](docs/diagnostico.md) — levantamento de 101 componentes (SIGAA, AVA, Pergamum, plataformas externas), normas, alternativas e limites.
 - [Fundamentação teórica](docs/fundamentacao-teorica.md) — conceitos de Economia da Inovação e materiais da disciplina.
-- [Metodologia](docs/metodologia.md) — o que foi feito e como validar as hipóteses.
+- [Metodologia](docs/metodologia.md) — amostras, protocolo do levantamento, controles e próximos passos de validação.
 - [Proposta](docs/proposta.md) — Moodle, adesão, governança, riscos e medidas futuras.
 - [Protótipo](docs/prototipo.md) — estado atual, escopo final, critérios de aceitação e sequência de trabalho.
 - [Apresentação](docs/apresentacao.md) — narrativa, ensaio e registro do planejamento original.

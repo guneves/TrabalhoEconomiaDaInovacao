@@ -13,7 +13,24 @@ O acervo busca dar continuidade ao conhecimento entre ofertas. Estudantes atuais
 | Contribuição discente | Conforme a metodologia e a configuração | Envio com autoria e curadoria |
 | Finalidade | Apoio às atividades de ensino | Gestão e preservação do conhecimento |
 
-O Moodle admite configurações de acesso público e colaboração discente. O valor a investigar está na combinação de consulta sem cadastro, organização por disciplina e regras comuns de preservação. Se um serviço independente tiver pouca adesão, o diagnóstico ainda poderá orientar uma revisão do uso e da gestão do próprio Moodle.
+O Moodle admite configurações de acesso público e colaboração discente. O [levantamento de 11/12/2026](diagnostico.md#a4-o-moodle-ava-não-cobre-a-consulta-antes-da-matrícula) mostra como ele é usado na prática:
+
+- **428 ambientes para 36 disciplinas**, uma média de 12 por disciplina. MATA01 sozinha tem 72. Cada oferta é um ambiente separado, e 42% deles não indicam o semestre no nome.
+- **Nenhum de 30 ambientes testados aceitava visitante**: 29 exigiam chave de inscrição e 1 bloqueava a inscrição.
+- O estudante só via os ambientes do semestre corrente. Os anteriores ficaram inacessíveis.
+
+O valor agregado, portanto, não é uma função que o Moodle não tenha. É **mudar a unidade de organização da turma para a disciplina** e tornar a consulta pública antes da matrícula. O Moodle continua sendo o ambiente da turma; a ficha é a memória da disciplina. Se um serviço independente tiver pouca adesão, o diagnóstico ainda poderá orientar uma revisão do uso do próprio Moodle, por exemplo um ambiente aberto por disciplina, com acesso de visitante.
+
+## Integração com o que já existe
+
+O levantamento mostrou que as peças existem, mas estão separadas. A ficha as reúne sem criar obrigação nova:
+
+| Peça | Onde está hoje | Na ficha |
+| --- | --- | --- |
+| Programa (ementa, objetivos, conteúdo, bibliografia) | SIGAA, portal público, em 43% dos componentes | Exibido quando existe. Quando falta, a ficha mostra o aviso "programa não cadastrado", o que torna a lacuna visível ao departamento |
+| Plano de ensino da turma | Turma virtual do SIGAA, só para matriculados; existe em 89% das turmas recentes | Publicado com autorização do docente e guardado por semestre |
+| Bibliografia ligada ao acervo | Pergamum, módulo Plano de Ensino, em 6% dos componentes | Reaproveitada com o número de exemplares; uma bibliografia sem vínculo gera um pedido à biblioteca |
+| Provas, listas e resumos | Ambientes do AVA por turma, drives, Studocu (8.360 documentos da UFBA) e Docsity (2.481) | Somente com autorização do autor, crédito e curadoria |
 
 ## Acesso, contribuição e sustentabilidade
 
@@ -22,6 +39,8 @@ Na demonstração acadêmica, o formulário público dispensa login e o moderado
 Qualquer pessoa poderia consultar conteúdos autorizados. Estudantes e docentes com vínculo acadêmico verificado poderiam contribuir. Antes da publicação, a curadoria verificaria autorização, autoria, pertinência e exposição de dados pessoais. Cada item indicaria autor e semestre e poderia ser corrigido ou retirado. A coordenação poderia apoiar a manutenção mediante acordo. A UFBA não assumiu essa responsabilidade.
 
 A consulta sem cadastro pode ter utilidade imediata durante a matrícula ou na preparação para uma disciplina. Reunir materiais que já circulam pode reduzir a dependência de contatos com veteranos. O crédito pela autoria e a possibilidade de reutilizar materiais podem motivar estudantes e docentes. Monitores e entidades estudantis poderiam ajudar a identificar materiais e divulgar um piloto voluntário em poucas disciplinas.
+
+Repositórios institucionais costumam ficar vazios quando dependem só de contribuição voluntária. As coleções crescem onde o depósito faz parte de um fluxo obrigatório (Davis e Connolly, 2007). Por isso, a ficha parte de documentos que já são obrigatórios: o programa (Res. CAE 03/2019) e o plano de ensino aprovado pelo departamento (REGPG, art. 130). Materiais voluntários vêm depois.
 
 Manter mais um acervo exige tempo de revisão. Conteúdo desatualizado, duplicação de trabalho e publicação sem autorização podem comprometer a confiança e a adesão. Antes de propor continuidade, será preciso ouvir quem consulta, contribui e modera, definir como tratar pedidos de retirada e verificar quem teria condições de manter as fichas.
 
@@ -36,4 +55,4 @@ Fluxo proposto: envio por pessoa com vínculo verificado, revisão de autorizaç
 | Consultas durante a matrícula e retorno no semestre seguinte | Investigar utilidade e recorrência com coleta mínima de dados. |
 | Tempo de revisão e proporção de itens atualizados | Avaliar o esforço de manutenção e ajustar o piloto. |
 
-Nenhuma dessas medidas foi coletada. Metas de preenchimento do SIGAA e cobertura bibliográfica ficam fora da entrega. Integrações com SIGAA e Pergamum dependeriam da validação do benefício e de acordos institucionais.
+Nenhuma dessas medidas de uso foi coletada. A linha de base de cobertura já existe e pode ser repetida a cada semestre com o mesmo protocolo: programa público em 43% dos componentes, bibliografia em 12% e Plano de Ensino no Pergamum em 6% ([dados](dados/levantamento.csv)). Integrações com SIGAA e Pergamum dependeriam da validação do benefício e de acordos institucionais.
