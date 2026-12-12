@@ -337,7 +337,7 @@ function viewCoord(){
       return `<section class="panel"><h2>${['Fila de análise','Publicados','Rejeitados','Retirados'][i]}</h2>${items.map(r=>preview(r,true)).join('')||'<p>Nenhum item.</p>'}</section>`;
     }).join('')}</section>`;
 }
-// Levantamento de 11/12/2026 (docs/dados/levantamento.csv): [departamento, componentes, com programa, com bibliografia]
+// Levantamento de 11/12/2026 (dados/levantamento.csv): [departamento, componentes, com programa, com bibliografia]
 const COB_AL = [
   ['Saúde da Família e T.O. (FMB)',4,4,0],['Fonoaudiologia (IMRS)',4,4,1],['Biointeração (ICS)',4,4,0],['Odontologia Social e Pediátrica',4,4,1],
   ['Economia (FCE)',4,4,0],['Análises Bromatológicas (FFAR)',4,4,0],['Zootecnia (EMEVZ)',4,3,3],['História (FFCH)',4,3,0],
