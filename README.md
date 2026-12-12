@@ -14,7 +14,7 @@ O gargalo administrativo envolve organizar, preservar e dar acesso ao conhecimen
 
 ## O que os dados mostram
 
-Em 11/12/2026, o grupo levantou 101 componentes curriculares: 64 sorteados em 16 departamentos e 37 de um percurso de Ciência da Computação. Só **43%** têm programa no portal público do SIGAA, e só **12%** exibem bibliografia. Na turma virtual, **16 de 17** planos de curso pertencem a componentes sem programa público, ou seja, o plano existe mas só o matriculado o vê. Nenhuma das 18 turmas anteriores a 2025.2 guarda plano. O AVA tem **428 ambientes** para 36 disciplinas, e nenhum aceita visitante. O módulo Plano de Ensino do Pergamum cobre **6%** dos componentes. Enquanto isso, o Studocu reúne **8.360** documentos da UFBA fora da universidade. Detalhes, limites e fontes estão no [diagnóstico](docs/diagnostico.md), e os dados em [docs/dados/levantamento.csv](docs/dados/levantamento.csv).
+Em 11/12/2026, o grupo levantou 101 componentes curriculares: 64 sorteados em 16 departamentos e 37 de um percurso de Ciência da Computação. Só **43%** têm programa no portal público do SIGAA, e só **12%** exibem bibliografia. Na turma virtual, **16 de 17** planos de curso pertencem a componentes sem programa público, ou seja, o plano existe mas só o matriculado o vê. Nenhuma das 18 turmas anteriores a 2025.2 guarda plano. O AVA tem **428 ambientes** para 36 disciplinas, e nenhum aceita visitante. O módulo Plano de Ensino do Pergamum cobre **6%** dos componentes. Enquanto isso, o Studocu reúne **8.360** documentos da UFBA fora da universidade. Detalhes, limites e fontes estão no [diagnóstico](docs/diagnostico.md), e os dados em [dados/levantamento.csv](dados/levantamento.csv).
 
 ## Entrega acadêmica
 
